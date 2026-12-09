@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PETUALANGAN BELAJAR PENDIDIKAN AGAMA – Persiapan UAS Semester Ganjil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            primary: {
+              50: '#f0f4f8',
+              100: '#d9e2ec',
+              200: '#bcccdc',
+              300: '#9fb3c8',
+              400: '#627d98',
+              500: '#334e68',
+              600: '#243b53',
+              700: '#1e3a5f',
+              800: '#162d4c',
+              900: '#0f2038',
+            },
+            gold: {
+              50: '#fefaf0',
+              100: '#fdecc8',
+              400: '#fbbf24',
+              500: '#d97706',
+              600: '#b45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* Custom scrollbar & smooth transitions */
+    body { font-family: 'Inter', sans-serif; }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .fade-in { animation: fadeIn 0.25s ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[#FAF8F5] text-[#1E293B] dark:bg-[#0F172A] dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-emerald-600 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 fade-in">
+    <span id="toast-icon" class="text-xl">🎉</span>
+    <span id="toast-msg" class="text-sm font-medium">Berhasil!</span>
+  </div>
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#1E293B]/95 backdrop-blur border-b border-[#E8E2D9] dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="btn-mobile-menu" class="lg:hidden p-2 rounded-lg hover:bg-[#F3EFEA] dark:hover:bg-slate-800" aria-label="Buka Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('home')">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-700 to-primary-900 text-gold-400 flex items-center justify-center font-bold shadow-sm border border-gold-400/20">✝️</div>
+          <div class="hidden sm:block">
+            <h1 class="text-sm font-extrabold tracking-tight text-primary-800 dark:text-white leading-none">PETUALANGAN BELAJAR</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Pendidikan Agama Katolik • UAS Ganjil</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="flex-1 max-w-md relative hidden md:block">
+        <input id="search-input" type="text" placeholder="Cari materi, istilah, atau tokoh (mis. Lumen Gentium, Awam)..."
+          class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-[#F5F2EC] dark:bg-slate-800 border border-[#E8E2D9] dark:border-slate-700 focus:border-primary-700 focus:bg-white dark:focus:bg-slate-900 outline-none transition" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-2 bg-white dark:bg-[#1E293B] border border-[#E8E2D9] dark:border-slate-700 rounded-xl shadow-xl max-h-80 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-50 dark:bg-gold-400/10 border border-gold-400/40 text-gold-600 dark:text-gold-400 text-xs font-bold">
+          <span>⭐</span>
+          <span id="header-level">Level 1 • Peziarah</span>
+        </div>
+        <button id="btn-focus-mode" onclick="toggleFocusMode()" title="Mode Fokus Belajar"
+          class="p-2 rounded-xl border border-[#E8E2D9] dark:border-slate-700 hover:bg-[#F5F2EC] dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition">
+          <span>🎯</span>
+          <span class="hidden sm:inline" id="focus-label">Fokus</span>
+        </button>
+        <button id="btn-theme" onclick="toggleTheme()" title="Ganti Tema Terang/Gelap"
+          class="p-2 rounded-xl border border-[#E8E2D9] dark:border-slate-700 hover:bg-[#F5F2EC] dark:hover:bg-slate-800 transition">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-20 h-[calc(100vh-4rem)] w-72 bg-white dark:bg-[#1E293B] border-r border-[#E8E2D9] dark:border-slate-800 overflow-y-auto p-4 transition-transform duration-200 -translate-x-full lg:translate-x-0">
+      <nav class="space-y-1.5">
+        <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Menu Utama</p>
+        <button onclick="navigateTo('home')" data-nav="home" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition">
+          <span>🏠</span> Beranda
+        </button>
+        <button onclick="navigateTo('map')" data-nav="map" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition">
+          <span>🗺️</span> Peta Perjalanan
+        </button>
+        <button onclick="navigateTo('flashcards')" data-nav="flashcards" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition">
+          <span>🗂️</span> Flashcard Istilah
+        </button>
+        <button onclick="navigateTo('videos')" data-nav="videos" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition">
+          <span>🎬</span> Video Pembelajaran
+        </button>
+        <button onclick="navigateTo('uas')" data-nav="uas" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition">
+          <span>📝</span> Simulasi UAS (25 Soal)
+        </button>
+        <button onclick="navigateTo('eval')" data-nav="eval" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition">
+          <span>📊</span> Evaluasi & Progres
+        </button>
+      </nav>
+
+      <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+        <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">8 Bab Pembelajaran</p>
+        <div id="sidebar-chapters" class="space-y-1"></div>
+      </div>
+
+      <!-- Overall Progress in Sidebar -->
+      <div class="mt-6 p-3.5 rounded-2xl bg-[#FAF8F5] dark:bg-slate-800/70 border border-[#E8E2D9] dark:border-slate-700">
+        <div class="flex justify-between text-xs font-semibold mb-1.5">
+          <span>Progres Belajar</span>
+          <span id="sidebar-progress-text" class="text-gold-600 dark:text-gold-400">0%</span>
+        </div>
+        <div class="w-full h-2 bg-[#E8E2D9] dark:bg-slate-700 rounded-full overflow-hidden">
+          <div id="sidebar-progress-bar" class="h-full bg-gradient-to-r from-gold-500 to-gold-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div id="mobile-backdrop" onclick="closeMobileMenu()" class="fixed inset-0 bg-black/40 z-10 hidden lg:hidden"></div>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 min-w-0">
+      <!-- Dynamic views rendered here -->
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA MATERI LENGKAP (8 BAB STRICTLY FROM SOURCE MODULES)
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 1,
+        shortTitle: "Gereja sebagai Umat Allah",
+        title: "BAB 1: Gereja sebagai Umat Allah",
+        kd: "KD 3.1 (Bagian Pertama)",
+        icon: "⛪",
+        summary: "Memahami arti Gereja, paham Umat Allah sejak Konsili Vatikan II (1962–1965), ciri khas & konsekuensi hidup mengumat, model Gereja, dan keanggotaan Gereja.",
+        steps: {
+          story: "Bayangkan pergeseran cara pandang dalam Gereja Katolik sejak Konsili Vatikan II (1962–1965): dari eklesiologi pra-Konsili yang lebih berciri hierarkis ke paham Gereja sebagai persekutuan Umat Allah dan Sakramen keselamatan bagi dunia. Dalam kehidupan mengumat, sebagaimana tampak pada jemaat perdana (Kis 2:41-47 dan Kis 4:32-37), orang-orang percaya bertekun dalam pengajaran rasul dan persekutuan, memecahkan roti, berdoa, sehati sejiwa, serta berbagi harta sesuai keperluan masing-masing. Semua anggota terlibat aktif melanjutkan misi dan karya pewartaan Yesus.",
+          objectives: [
+            "Menjelaskan asal kata dan beragam arti Gereja berdasarkan modul.",
+            "Memahami makna Umat Allah sejak Konsili Vatikan II (1962–1965), ciri khas, dasar hidup mengumat, serta konsekuensinya.",
+            "Membedakan model Gereja Institusional Piramidal dengan Gereja sebagai Persekutuan Umat.",
+            "Mengenali tiga kelompok keanggotaan Gereja: Hierarki, Biarawan-biarawati, dan Kaum Awam."
+          ],
+          basicConcept: "Kata 'Gereja' dalam bahasa Indonesia berasal dari bahasa Portugis 'Igreja', yang berasal dari bahasa Yunani 'ekklesia' yang berarti 'mereka yang dipanggil, kaum atau golongan tertentu'. Kata 'Gereja' dipakai untuk menyebut persekutuan umat Allah atau pengikut Kristus yang telah dibaptis sekaligus bangunan tempat beribadah. Istilah biblis 'umat Allah' (lihat misalnya Kel 6:6; 33:13; Ul 7:6, 26:15) mulai diperkenalkan sebagai paham baru sejak Konsili Vatikan II (1962–1965) untuk menyebut para pengikut Kristus yang telah dibaptis.",
+          deepDive: "Ciri khas Gereja sebagai Umat Allah meliputi: (1) pilihan dan panggilan dari Allah sendiri (bangsa terpilih, bangsa terpanggil), (2) dipanggil dan dipilih untuk misi tertentu yaitu menyelamatkan dunia, (3) hubungan Allah dan umat dimeteraikan oleh suatu perjanjian (umat menaati perintah Allah dan Allah menepati janji-Nya), dan (4) selalu dalam perjalanan melewati padang pasir menuju tanah terjanji. Selain itu, Gereja juga diartikan sebagai gedung, ajaran (dirangkum dalam Katekismus Gereja Katolik), organisasi hierarkis dengan pimpinan tertinggi Paus di Vatikan-Roma, umat pilihan, dan badan sosial-religius (mendirikan sekolah, rumah sakit, lembaga filantropi). Konsekuensinya: pemimpin hierarkis menjalankan fungsi pelayanan dan pewartaan serta peka terhadap karisma/karunia umat; seluruh anggota menghayati persekutuan dan aktif dalam kehidupan mengumat; serta kaum awam dan kaum klerus (hierarkis) menjadi partner dengan martabat sama dan hanya berbeda fungsi. Dalam keanggotaan Gereja: Golongan Hierarki ditahbiskan untuk tugas kegembalaan, kepemimpinan/komunikasi iman, dan tugas gerejani (LG art. 27); Biarawan-biarawati mengucapkan kaul kemiskinan, ketaatan, dan kemurnian sebagai tanda hidup dalam Kerajaan Allah; dan Kaum Awam (yang telah dibaptis, bukan kaum tertahbis atau biarawan/i) mengambil bagian dalam tugas Kristus sebagai imam, nabi, dan raja dengan ciri khas keduniaan dalam tata dunia.",
+          analogy: "Dalam model Gereja institusional piramidal, organisasi berstruktur piramidal, kepemimpinan tertahbis hampir identik dengan Gereja, hukum/peraturan menonjol, dan sebelum Konsili Vatikan II dikenal sikap tertutup atau 'extra ecclesiam nulla salus' (di luar Gereja tidak ada keselamatan). Sebaliknya, dalam model Gereja sebagai persekutuan umat, terjalin hidup persaudaraan karena iman dan harapan yang sama, keikutsertaan semua umat, peran hati nurani dan tanggung jawab pribadi, serta sikap miskin, sederhana, dan terbuka berdialog.",
+          dailyExample: "Sebagaimana jemaat perdana pada Kis 2:41-47 dan Kis 4:32-37 yang bertekun dalam pengajaran rasul, berkumpul memecahkan roti dan berdoa, sehati sejiwa, serta membagi-bagikan sesuatu sesuai keperluan masing-masing, umat beriman menghayati persekutuan dengan saling melayani menggunakan karisma yang dimiliki dan terlibat dalam kegiatan sosial-religius.",
+          uasPoints: [
+            "Gereja berasal dari bahasa Portugis 'Igreja' dan Yunani 'ekklesia' ('mereka yang dipanggil, kaum atau golongan tertentu').",
+            "Konsili Vatikan II berlangsung tahun 1962–1965 dan memperkenalkan paham Gereja sebagai persekutuan Umat Allah dan Sakramen keselamatan bagi dunia.",
+            "Empat ciri khas Umat Allah: pilihan & panggilan Allah, misi menyelamatkan dunia, hubungan dimeteraikan perjanjian, dan selalu dalam perjalanan menuju tanah terjanji.",
+            "Lima arti Gereja selain persekutuan: gedung, ajaran (Katekismus Gereja Katolik), organisasi hierarkis (pimpinan tertinggi Paus di Vatikan-Roma), umat pilihan, dan badan sosial.",
+            "Konsekuensi awam dan klerus: martabat yang sama, hanya berbeda fungsi; awam menjadi partner bagi kaum klerus.",
+            "Perbedaan Gereja sebagai persekutuan umat vs Gereja institusional (struktur piramidal, tertutup/'extra ecclesiam nulla salus' sebelum Konsili Vatikan II).",
+            "Biarawan-biarawati mengucapkan kaul kemiskinan, ketaatan, dan kemurnian; Kaum Awam berciri khas keduniaan dalam tata dunia dan ambil bagian dalam tugas imam, nabi, dan raja."
+          ],
+          misconceptions: "Menganggap Gereja hanya sekadar gedung atau mengidentikkan Gereja semata-mata dengan golongan hierarki atau sikap tertutup sebelum Konsili Vatikan II ('extra ecclesiam nulla salus'). Padahal, pada hakikatnya hidup mengumat berakar pada persaudaraan cinta kasih di mana semua anggota memiliki martabat yang sama dan berperan aktif.",
+          conclusion: "Gereja adalah persekutuan Umat Allah yang dipanggil oleh Allah, hidup dalam persekutuan persaudaraan, memiliki keanekaragaman fungsi (Hierarki, Biarawan-biarawati, dan Kaum Awam) dengan martabat yang sama, serta diutus untuk misi keselamatan dunia.",
+          reflection: "Karisma atau karunia apa yang kamu miliki untuk melayani sesama dan menghayati hidup mengumat di tengah keluarga, jemaat, dan masyarakat?"
+        },
+        smartNotes: {
+          terms: [
+            { term: "Ekklesia & Igreja", def: "Ekklesia (Yunani) berarti 'mereka yang dipanggil, kaum atau golongan tertentu'; Igreja adalah kata Gereja dalam bahasa Portugis." },
+            { term: "Umat Allah", def: "Istilah biblis (misalnya Kel 6:6; 33:13; Ul 7:6, 26:15) yang diperkenalkan sebagai paham baru dalam Gereja sejak Konsili Vatikan II (1962–1965) bagi pengikut Kristus yang telah dibaptis." },
+            { term: "Extra ecclesiam nulla salus", def: "Ungkapan yang merujuk pada sikap Gereja yang bersifat tertutup sebelum Konsili Vatikan II ('di luar Gereja tidak ada keselamatan')." },
+            { term: "Kaul Kebiaraan", def: "Kaul kemiskinan, ketaatan, dan kemurnian yang diucapkan biarawan-biarawati sebagai tanda khas hidup membiara yang mengarahkan pada Kerajaan Allah." }
+          ],
+          quotes: [
+            { ref: "Kisah Para Rasul 2:41-47", text: "Mereka bertekun dalam pengajaran rasul-rasul dan dalam persekutuan. Dan mereka selalu berkumpul untuk memecahkan roti dan berdoa... semua orang yang telah menjadi percaya tetap bersatu..." },
+            { ref: "Kisah Para Rasul 4:32-37", text: "Adapun kumpulan orang yang percaya itu, mereka sehati sejiwa dan tidak seorang pun berkata, bahwa sesuatu dari kepunyaannya adalah miliknya sendiri, tetapi segala sesuatu adalah kepunyaan mereka bersama." }
+          ],
+          uasFocus: [
+            "Arti kata Gereja (Igreja / ekklesia) dan tahun Konsili Vatikan II (1962–1965).",
+            "Ciri khas Umat Allah dan konsekuensi bagi pemimpin, anggota umat, serta hubungan awam-klerus.",
+            "Perbandingan model persekutuan umat dengan model institusional piramidal.",
+            "Tiga kaul biarawan/biarawati dan ciri keduniaan Kaum Awam."
+          ]
+        },
+        quiz: [
+          {
+            type: "mc",
+            q: "Kata 'Gereja' dalam bahasa Indonesia berasal dari bahasa Portugis 'Igreja' yang berakar dari kata Yunani 'ekklesia' yang berarti...",
+            options: ["Rumah ibadah umat", "Mereka yang dipanggil, kaum atau golongan tertentu", "Dewan para pemimpin", "Bangsa yang merdeka"],
+            answer: 1,
+            exp: "Dalam modul (KD 3.1), 'ekklesia' berasal dari bahasa Yunani yang berarti 'mereka yang dipanggil, kaum atau golongan tertentu'."
+          },
+          {
+            type: "mc",
+            q: "Istilah biblis 'Umat Allah' diperkenalkan sebagai paham baru dalam Gereja sejak...",
+            options: ["Konsili Nikea (325)", "Konsili Konstantinopel I (381)", "Konsili Vatikan II (1962–1965)", "Abad ke-2 Masehi"],
+            answer: 2,
+            exp: "Paham baru Gereja sebagai Umat Allah mulai diperkenalkan sejak Konsili Vatikan II (1962–1965)."
+          },
+          {
+            type: "tf",
+            q: "Benar atau Salah: Dalam paham Gereja sebagai persekutuan Umat Allah, kaum awam dan kaum klerus memiliki martabat yang sama dan yang berbeda hanya fungsi.",
+            options: ["Benar", "Salah"],
+            answer: 0,
+            exp: "Benar. Modul menegaskan kaum awam bukan lagi pelengkap penderita melainkan partner bagi kaum klerus, dengan martabat yang sama dan berbeda hanya fungsi."
+          },
+          {
+            type: "mc",
+            q: "Tiga kaul yang diucapkan oleh seorang biarawan atau biarawati sebagai tanda khas hidup membiara adalah...",
+            options: ["Kemiskinan, ketaatan, dan kemurnian", "Kesederhanaan, kejujuran, dan pelayanan", "Ketaatan, kerendahan hati, dan kesabaran", "Kemiskinan, persaudaraan, dan kebebasan"],
+            answer: 0,
+            exp: "Seorang biarawan-biarawati mengucapkan kaul kemiskinan, ketaatan, dan kemurnian."
+          },
+          {
+            type: "mc",
+            q: "Cara hidup jemaat perdana yang sehati sejiwa, memecahkan roti, dan membagi-bagikan sesuatu sesuai keperluan masing-masing dikisahkan dalam...",
+            options: ["Kis 2:41-47 dan Kis 4:32-37", "Mat 16:16-19", "1Ptr 2:5-10", "Yoh 21:15-19"],
+            answer: 0,
+            exp: "Kedua kutipan dalam modul (Kis 2:41-47 dan Kis 4:32-37) menggambarkan kehidupan jemaat perdana."
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: "Gereja Persekutuan Terbuka",
+        title: "BAB 2: Gereja sebagai Persekutuan yang Terbuka",
+        kd: "KD 3.2 (Bagian Pertama)",
+        icon: "🕊️",
+        summary: "Memahami keterbukaan Gereja pasca Konsili Vatikan II (1962–1965), kunjungan Paus Fransiskus ke UEA (3 Februari 2019), dan Dokumen Abu Dhabi (4 Februari 2019).",
+        steps: {
+          story: "Pada tanggal 3 Februari 2019, Paus Fransiskus mengadakan kunjungan bersejarah ke Uni Emirat Arab (UEA) untuk membangun dialog terus-menerus antaragama dan membuka pintu pembicaraan tentang toleransi. Keesokan harinya, 4 Februari 2019 di Abu Dhabi, Paus Fransiskus bersama Imam Besar Al-Azhar, Sheikh Ahmed el-Tayeb, menandatangani 'The Document on Human Fraternity for World Peace and Living Together'. Paus Fransiskus meminta agar dokumen yang menjadi peta jalan perdamaian dan hidup harmonis antarumat beragama ini disebarluaskan sampai ke akar rumput.",
+          objectives: [
+            "Menjelaskan arah keterbukaan Gereja Katolik pasca Konsili Vatikan II (1962–1965).",
+            "Menguraikan makna kunjungan Paus Fransiskus ke Uni Emirat Arab (3 Februari 2019) dan Dokumen Abu Dhabi (4 Februari 2019).",
+            "Memahami bahwa Gereja hadir di dunia bukan untuk dirinya sendiri, melainkan untuk dunia."
+          ],
+          basicConcept: "Gereja Katolik pasca Konsili Vatikan II (1962–1965) membuka pintu-pintu dialog serta memperbarui diri untuk hidup bersama dengan sesama manusia ciptaan Tuhan dari berbagai latar belakang agama dan budaya. Paus Fransiskus menegaskan bahwa iman kepada Allah memersatukan dan tidak memecah belah, mendekatkan kendati ada perbedaan, serta menjauhkan dari permusuhan dan kebencian.",
+          deepDive: "Dalam audiensinya dengan para peziarah di Vatikan, Paus Fransiskus menegaskan bahwa Gereja lahir dari keinginan Allah untuk memanggil semua orang dalam persekutuan dan persahabatan dengan Dia, serta mendorong umat keluar dari individualisme dan kecenderungan menutup diri untuk menjadi keluarga-Nya. Gereja sebagai persekutuan terbuka berarti Gereja hadir di dunia bukan untuk dirinya sendiri, melainkan untuk dunia. Kegembiraan, harapan, dan kabar sukacita menjadi tanda keselamatan bagi dunia melalui kesiapan berdialog dengan agama dan budaya mana pun serta partisipasi aktif membangun masyarakat yang adil, damai, dan makmur.",
+          analogy: "Pintu dialog yang dibuka Gereja pasca Konsili Vatikan II ibarat ajakan keluar dari ruang tertutup dan individualisme menuju perjumpaan persaudaraan bersama semua manusia ciptaan Tuhan demi perdamaian dunia.",
+          dailyExample: "Menghargai perbedaan agama dan budaya di sekitar, menghindari sikap menutup diri atau individualisme, serta ikut mendorong sikap toleransi dan kerukunan dalam kehidupan bersama.",
+          uasPoints: [
+            "Kunjungan bersejarah Paus Fransiskus ke Uni Emirat Arab (UEA) berlangsung pada 3 Februari 2019.",
+            "Pada 4 Februari 2019 di Abu Dhabi, Paus Fransiskus dan Imam Besar Al-Azhar Sheikh Ahmed el-Tayeb menandatangani 'The Document on Human Fraternity for World Peace and Living Together'.",
+            "Gereja hadir di dunia bukan untuk dirinya sendiri, melainkan untuk dunia.",
+            "Paus Fransiskus menegaskan bahwa iman kepada Allah memersatukan dan tidak memecah belah."
+          ],
+          misconceptions: "Mengira Gereja hadir semata-mata untuk kepentingan internal dirinya sendiri atau menutup diri dari dialog dengan agama dan budaya lain.",
+          conclusion: "Gereja sebagai persekutuan terbuka senantiasa membuka pintu dialog antaragama dan budaya, keluar dari individualisme, serta berpartisipasi membangun masyarakat yang adil, damai, dan makmur bagi dunia.",
+          reflection: "Bagaimana sikapmu dalam membangun pertemanan dan dialog yang saling menghormati dengan orang-orang dari latar belakang agama atau budaya yang berbeda?"
+        },
+        smartNotes: {
+          terms: [
+            { term: "Persekutuan Terbuka", def: "Sikap Gereja pasca Konsili Vatikan II yang membuka pintu dialog dengan agama dan budaya mana pun dan hadir untuk dunia." },
+            { term: "Dokumen Abu Dhabi (4 Februari 2019)", def: "'The Document on Human Fraternity for World Peace and Living Together' yang ditandatangani Paus Fransiskus dan Sheikh Ahmed el-Tayeb sebagai peta jalan perdamaian dan hidup harmonis antarumat beragama." }
+          ],
+          quotes: [
+            { ref: "Pesan Paus Fransiskus (Modul KD 3.2)", text: "Iman kepada Allah memersatukan dan tidak memecah belah. Iman itu mendekatkan kita, kendatipun ada berbagai macam perbedaan, dan menjauhkan kita dari permusuhan dan kebencian." }
+          ],
+          uasFocus: [
+            "Tanggal kunjungan Paus Fransiskus ke UEA (3 Februari 2019) dan penandatanganan Dokumen Abu Dhabi (4 Februari 2019).",
+            "Tokoh penandatangan Dokumen Abu Dhabi: Paus Fransiskus dan Imam Besar Al-Azhar, Sheikh Ahmed el-Tayeb.",
+            "Makna Gereja hadir bukan untuk dirinya sendiri melainkan untuk dunia."
+          ]
+        },
+        quiz: [
+          {
+            type: "mc",
+            q: "Paus Fransiskus mengadakan kunjungan bersejarah ke Uni Emirat Arab (UEA) pada tanggal...",
+            options: ["3 Februari 2019", "24 Juli 2013", "8 November 2011", "10 Oktober 2013"],
+            answer: 0,
+            exp: "Berdasarkan modul KD 3.2, Paus Fransiskus mengadakan kunjungan ke Uni Emirat Arab pada tanggal 3 Februari 2019."
+          },
+          {
+            type: "mc",
+            q: "Pada tanggal 4 Februari 2019 di Abu Dhabi, Paus Fransiskus bersama Imam Besar Al-Azhar Sheikh Ahmed el-Tayeb menandatangani...",
+            options: ["Lumen Gentium", "Gaudium et Spes", "The Document on Human Fraternity for World Peace and Living Together", "Syahadat Nikea"],
+            answer: 2,
+            exp: "Dokumen tersebut ditandatangani pada 4 Februari 2019 di Abu Dhabi sebagai peta jalan perdamaian dan hidup harmonis antarumat beragama."
+          },
+          {
+            type: "tf",
+            q: "Benar atau Salah: Gereja hadir di dunia dengan persekutuan yang terbuka artinya Gereja hadir bukan untuk dirinya sendiri, melainkan untuk dunia.",
+            options: ["Benar", "Salah"],
+            answer: 0,
+            exp: "Benar. Modul menegaskan bahwa Gereja hadir di dunia bukan untuk dirinya sendiri, tetapi untuk dunia."
+          },
+          {
+            type: "mc",
+            q: "Dalam audiensinya dengan para peziarah di Vatikan, Paus Fransiskus mendorong umat untuk keluar dari...",
+            options: ["Persekutuan sakramen", "Individualisme dan kecenderungan menutup diri", "Pelayanan sosial", "Pewartaan Injil"],
+            answer: 1,
+            exp: "Allah memanggil umat untuk keluar dari individualisme dan kecenderungan menutup diri menjadi keluarga-Nya."
+          },
+          {
+            type: "mc",
+            q: "Gereja sebagai persekutuan terbuka memperlihatkan kesiapan untuk berdialog dengan agama dan budaya mana pun demi...",
+            options: ["Membentuk organisasi terpisah", "Membangun masyarakat yang adil, damai, dan makmur", "Menghapus perbedaan tradisi", "Membatasi pergaulan"],
+            answer: 1,
+            exp: "Gereja berdialog dengan agama dan budaya mana pun serta berpartisipasi aktif membangun masyarakat yang adil, damai, dan makmur."
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: "Sifat Gereja yang Satu",
+        title: "BAB 3: Gereja yang Satu",
+        kd: "KD 3.2 (Sifat Gereja – Pert 1)",
+        icon: "🤝",
+        summary: "Memahami Syahadat Panjang & Pendek, kisah World Youth Day di Pantai Copacabana (24 Juli 2013), dasar Kitab Suci & Gaudium et Spes art. 1, serta tiga alasan kesatuan Gereja menurut KGK art. 813.",
+        steps: {
+          story: "Pada Rabu, 24 Juli 2013, di Pantai Copacabana, Brasil, ratusan bendera nasional berkibar dalam Misa pembukaan Hari Kaum Muda Sedunia atau World Youth Day (WYD, 23–28 Juli 2013). Kaum muda dari berbagai bangsa—seperti Nancy Issa dari Ramallah, Tepi Barat, dan JP Martelino dari Kanada—berkumpul dengan iman yang sama. Paus Fransiskus mengajak umat menghindari materialisme dan fokus pada kaum miskin serta orang terpinggirkan, sambil menyebut orang muda sebagai 'mesin' yang dapat memperkuat Gereja Katolik.",
+          objectives: [
+            "Mengenal Syahadat Panjang (Nikea-Konstantinopel) dan Syahadat Pendek (Para Rasul) yang memuat empat sifat Gereja.",
+            "Memahami kesatuan Gereja menurut Kitab Suci (1Ptr 2:5-10, 1Kor 12:12, Mat 16:16-19, Ef 4:3-6, 2Tim 2:22) dan Gaudium et Spes art. 1.",
+            "Menjelaskan tiga alasan Gereja itu satu menurut KGK art. 813 serta wujud kesatuan iman, pimpinan, dan kebaktian/sakramen."
+          ],
+          basicConcept: "Syahadat iman Gereja Katolik dirumuskan dalam doa kredo ('credere' = percaya). Ada dua rumusan: Syahadat Pendek (Syahadat Para Rasul) dan Syahadat Panjang (Syahadat Nikea yang disahkan Konsili Nikea 325 yang menekankan keilahian Yesus, lalu lazim disebut Syahadat Nikea-Konstantinopel terkait Konsili Konstantinopel I 381 yang menekankan keilahian Roh Kudus). Di bagian akhir Syahadat Panjang dinyatakan keempat sifat Gereja: satu, kudus, katolik, dan apostolik.",
+          deepDive: "Kitab Suci menunjukkan orang beriman kepada Kristus dihimpun menjadi Umat Allah (1Ptr 2:5-10) dan menjadi satu tubuh (1Kor 12:12), bertolak dari penetapan Petrus sebagai batu karang dan penerima kunci Kerajaan Surga (Mat 16:16-19). Kesatuan Gereja terutama adalah kesatuan iman (lih. Ef 4:3-6) yang diwujudkan dalam persekutuan konkret dan terarah kepada kesatuan semua orang yang berseru kepada Tuhan dengan hati murni (2Tim 2:22), serta selaras dengan Gaudium et Spes art. 1. Katekismus Gereja Katolik (KGK) art. 813 menjelaskan Gereja itu satu karena tiga alasan: (1) satu menurut asalnya, yaitu Tritunggal Mahakudus; (2) satu menurut pendiri-Nya, yaitu Yesus Kristus; dan (3) satu menurut jiwanya, yaitu Roh Kudus. Kesatuan ini tampak dalam kesatuan iman (prinsip kesatuan batiniah), kesatuan pimpinan/hierarki (prinsip kesatuan lahiriah), dan kesatuan kebaktian/sakramen.",
+          analogy: "Seperti satu tubuh yang memiliki banyak anggota namun merupakan satu tubuh (1Kor 12:12), serta seperti perayaan Misa di berbagai tempat (misalnya Ruteng, Larantuka, Bajawa, Maumere) yang memiliki tata perayaan dan doa yang sama oleh umat beriman yang dipersatukan dengan Imam, Uskup, dan Paus.",
+          dailyExample: "Menghayati persekutuan dengan saudara seiman, tidak terjebak pada materialisme, peduli pada kaum miskin dan terpinggirkan, serta merayakan iman bersama dalam liturgi dan sakramen.",
+          uasPoints: [
+            "Kredo berasal dari kata 'credere' (percaya); Syahadat Panjang disebut Syahadat Nikea (Konsili Nikea 325) / Nikea-Konstantinopel (Konsili Konstantinopel I 381).",
+            "Pembukaan World Youth Day (WYD) di Pantai Copacabana, Brasil berlangsung Rabu, 24 Juli 2013 (rangkaian WYD 23–28 Juli 2013).",
+            "KGK art. 813: Gereja itu satu karena (1) asalnya Tritunggal Mahakudus, (2) pendirinya Yesus Kristus, dan (3) jiwanya Roh Kudus.",
+            "Kesatuan terungkap dalam kesatuan iman (prinsip batiniah), pimpinan/hierarki (prinsip lahiriah), dan kebaktian/sakramen."
+          ],
+          misconceptions: "Menganggap kesatuan Gereja sudah selesai begitu saja tanpa perlu diperjuangkan. Padahal, karena Gereja bersifat dinamis dalam sejarah, kesatuan iman dan perwujudan konkretnya harus terus dipupuk dan diperjuangkan.",
+          conclusion: "Gereja yang Satu berakar pada Allah Tritunggal, Kristus, dan Roh Kudus, serta tampak nyata dalam kesatuan iman, pimpinan hierarki, dan kehidupan sakramental yang terus diperjuangkan.",
+          reflection: "Bagaimana kamu dapat ikut memupuk kesatuan dan kepedulian pada sesama, terutama yang miskin dan terpinggirkan, di lingkunganmu?"
+        },
+        smartNotes: {
+          terms: [
+            { term: "Kredo (Credere)", def: "Rumusan syahadat iman Gereja Katolik (dari bahasa Latin 'credere' = percaya), terdiri dari Syahadat Pendek (Para Rasul) dan Syahadat Panjang (Nikea-Konstantinopel)." },
+            { term: "Konsili Nikea (325) & Konstantinopel I (381)", def: "Konsili Nikea (325) mengesahkan Syahadat Panjang yang menekankan keilahian Yesus; Konsili Konstantinopel I (381) menekankan keilahian Roh Kudus." },
+            { term: "KGK art. 813", def: "Menjelaskan tiga alasan Gereja itu satu: asalnya (Tritunggal Mahakudus), pendirinya (Yesus Kristus), dan jiwanya (Roh Kudus)." }
+          ],
+          quotes: [
+            { ref: "1 Korintus 12:12", text: "Karena sama seperti tubuh itu satu dan anggota-anggotanya banyak, dan segala anggota itu, sekalipun banyak, merupakan satu tubuh, demikian pula Kristus." },
+            { ref: "Matius 16:18-19", text: "Engkau adalah Petrus dan di atas batu karang ini Aku akan mendirikan jemaat-Ku dan alam maut tidak akan menguasainya." },
+            { ref: "Gaudium et Spes art. 1", text: "Kegembiraan dan harapan, duka dan kecemasan orang-orang zaman sekarang, terutama kaum miskin dan siapa saja yang menderita, merupakan kegembiraan dan harapan, duka dan kecemasan para murid Kristus juga." }
+          ],
+          uasFocus: [
+            "Perbedaan Syahadat Pendek dan Syahadat Panjang (Konsili Nikea 325 & Konstantinopel I 381).",
+            "Tiga alasan kesatuan Gereja menurut KGK art. 813.",
+            "Prinsip kesatuan batiniah (iman), lahiriah (hierarki), dan kebaktian/sakramen."
+          ]
+        },
+        quiz: [
+          {
+            type: "mc",
+            q: "Syahadat Panjang disebut Syahadat Nikea (325) yang menekankan keilahian Yesus, dan di kemudian hari lazim disebut Syahadat Nikea-Konstantinopel terkait Konsili Konstantinopel I (381) yang menekankan keilahian...",
+            options: ["Bapa", "Roh Kudus", "Santo Petrus", "Gereja semesta"],
+            answer: 1,
+            exp: "Pada Konsili Konstantinopel I (381) ditekankan keilahian Roh Kudus yang disembah dan dimuliakan bersama Bapa dan Putra."
+          },
+          {
+            type: "mc",
+            q: "Menurut Katekismus Gereja Katolik (KGK) art. 813, tiga alasan Gereja itu satu adalah menurut asalnya (Tritunggal Mahakudus), pendirinya (Yesus Kristus), dan jiwanya yaitu...",
+            options: ["Roh Kudus", "Para Rasul", "Paus", "Kitab Suci"],
+            answer: 0,
+            exp: "KGK art. 813 menyebut Gereja itu satu menurut asalnya (Tritunggal Mahakudus), pendirinya (Yesus Kristus), dan jiwanya (Roh Kudus)."
+          },
+          {
+            type: "tf",
+            q: "Benar atau Salah: Iman merupakan prinsip kesatuan batiniah Gereja, sedangkan hierarki sering dilihat sebagai prinsip kesatuan lahiriah Gereja.",
+            options: ["Benar", "Salah"],
+            answer: 0,
+            exp: "Benar. Modul menyebutkan iman sebagai prinsip kesatuan batiniah dan hierarki sebagai prinsip kesatuan lahiriah."
+          },
+          {
+            type: "mc",
+            q: "Misa pembukaan World Youth Day (WYD) di Pantai Copacabana, Brasil, yang dihadiri kaum muda dari berbagai bangsa berlangsung pada...",
+            options: ["24 Juli 2013", "3 Februari 2019", "8 November 2011", "10 Oktober 2013"],
+            answer: 0,
+            exp: "Misa pembukaan WYD di Pantai Copacabana, Brasil berlangsung pada hari Rabu, 24 Juli 2013."
+          },
+          {
+            type: "mc",
+            q: "Ayat Kitab Suci yang mengibaratkan Gereja sebagai satu tubuh dengan banyak anggota adalah...",
+            options: ["1 Korintus 12:12", "Efesus 5:25-26", "Yohanes 17:11", "Roma 1:7"],
+            answer: 0,
+            exp: "1 Korintus 12:12 menjelaskan bahwa tubuh itu satu dan anggota-anggotanya banyak merupakan satu tubuh."
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: "Sifat Gereja yang Kudus",
+        title: "BAB 4: Gereja yang Kudus",
+        kd: "KD 3.2 (Sifat Gereja – Part 2)",
+        icon: "✨",
+        summary: "Memahami makna kudus secara teologis (lingkup hidup Allah) vs moral, kisah Santo Bernardinus Realino, pesan Kitab Suci & LG art. 26, serta Gereja kaum pendosa yang bertobat.",
+        steps: {
+          story: "Bernardinus Realino lahir di Carpi, Italia Utara, pada tahun 1530. Setelah belajar ilmu kedokteran dan hukum serta menjabat sebagai walikota di Fellizano, jaksa di Aleksandria, dan sekretaris kedutaan Napoli, ia masuk Serikat Yesus di Napoli setelah istrinya Kloside wafat dan menerima pesan melalui penampakan istrinya serta Bunda Maria. Ia kemudian berkarya di Lecce selama 42 tahun sebagai pewarta iman, pengkhotbah, pembimbing rohani, dan pelindung bagi yang malang, hingga wafat pada 2 Juli 1616 dan diangkat sebagai pelindung kota Lecce.",
+          objectives: [
+            "Menjelaskan arti 'kudus' secara teologis (berada dalam lingkup kehidupan Allah) dan perbedaannya dengan sekadar kategori moral.",
+            "Meneladani perjalanan hidup Santo Bernardinus Realino dalam menanggapi panggilan kekudusan.",
+            "Memahami peran Allah, Kristus, Roh Kudus, Uskup, dan sakramen dalam menguduskan Gereja serta perjuangan umat yang rapuh."
+          ],
+          basicConcept: "'Kudus' berarti 'yang dikhususkan bagi Tuhan' dan menyangkut lingkup kehidupan Tuhan. Yang kudus adalah Allah, dan Gereja menerima kekudusan sebagai anugerah dari Allah dalam Kristus oleh iman. Oleh karena itu, kekudusan Gereja terutama diartikan secara teologis—menyangkut keberadaan dalam lingkup hidup Allah—bukan sekadar soal baik atau buruknya tingkah laku secara moral, meskipun tanggapan hidup sehari-hari sesuai kaidah moral tetap penting.",
+          deepDive: "Gereja meyakini diri kudus bukan karena tiap anggotanya sudah kudus, melainkan karena dipanggil kepada kekudusan oleh Tuhan ('Hendaklah kamu sempurna sebagaimana Bapamu di surga sempurna adanya', Mat 5:48; bdk. 1Yoh 2:20, Kis 10:38, Rm 1:7, Ef 5:25-26, Yoh 17:11). Menurut Lumen Gentium art. 26, Uskup memiliki kepenuhan sakramen Tahbisan sebagai pengurus rahmat imamat tertinggi terutama dalam Ekaristi, dan melalui pelayanan sabda serta sakramen menguduskan umat beriman. Melalui Sakramen Baptis kita dibebaskan dari dosa asal dan dipersatukan ke dalam 'umat kudus Allah'. Dekrit tentang Ekumenisme #4 menegaskan umat Katolik wajib menuju kesempurnaan Kristen agar Gereja makin dibersihkan dan diperbaharui. Meski anggotanya rapuh dan jatuh dalam dosa (sehingga dalam arti tertentu merupakan Gereja kaum pendosa yang bertobat), Gereja tetap menjadi tanda dan sarana kekudusan.",
+          analogy: "Sebagaimana doa sebelum Tanda Damai dalam Misa ('Tuhan Yesus Kristus, jangan memperhitungkan dosa kami, tetapi perhatikanlah iman Gereja-Mu'), kekudusan Gereja bersumber dari anugerah dan rahmat Tuhan yang terus memanggil umat manusia yang lemah untuk bertobat dan bertumbuh.",
+          dailyExample: "Menanggapi panggilan kekudusan dalam kehidupan sehari-hari melalui doa, keikutsertaan dalam liturgi/sakramen, sikap saling mengasihi, serta pertobatan ketika jatuh dalam kesalahan.",
+          uasPoints: [
+            "Kudus berarti 'yang dikhususkan bagi Tuhan'; kekudusan Gereja terutama bersifat teologis (lingkup hidup Allah), bukan sekadar moral.",
+            "Santo Bernardinus Realino lahir di Carpi (1530), bergabung dengan Serikat Yesus di Napoli, berkarya 42 tahun di Lecce, dan wafat 2 Juli 1616.",
+            "Sumber kekudusan adalah Allah/Kristus dalam Roh Kudus; Uskup adalah pengurus rahmat imamat tertinggi terutama dalam Ekaristi (LG art. 26).",
+            "Walaupun anggota Gereja rapuh dan jatuh dalam dosa, Gereja terus menjadi tanda dan sarana kekudusan serta mengajak umat bertobat."
+          ],
+          misconceptions: "Mengira Gereja kudus karena seluruh anggotanya sudah sempurna tanpa cacat atau mengira kekudusan hanya milik kaum religius. Padahal, kekudusan adalah anugerah Allah yang harus ditanggapi dan diperjuangkan oleh setiap orang beriman dalam hidup sehari-hari.",
+          conclusion: "Gereja itu kudus karena berasal dari Allah yang kudus, dikuduskan oleh Kristus dan Roh Kudus melalui Sabda dan Sakramen, serta menjadi tempat umat beriman menanggapi panggilan kekudusan.",
+          reflection: "Bagaimana kamu menanggapi panggilan kekudusan dari Tuhan dalam tindakan dan sikap hidupmu sehari-hari?"
+        },
+        smartNotes: {
+          terms: [
+            { term: "Kudus (Secara Teologis)", def: "Yang dikhususkan bagi Tuhan dan berada dalam lingkup hidup Allah sebagai anugerah dari Allah dalam Kristus." },
+            { term: "Santo Bernardinus Realino", def: "Lahir di Carpi (1530), imam Serikat Yesus yang melayani 42 tahun di Lecce dan wafat pada 2 Juli 1616." }
+          ],
+          quotes: [
+            { ref: "Matius 5:48", text: "Karena itu haruslah kamu sempurna, sama seperti Bapamu yang di sorga adalah sempurna." },
+            { ref: "Yohanes 17:11", text: "Ya Bapa yang kudus, peliharalah mereka dalam nama-Mu... supaya mereka menjadi satu sama seperti Kita." },
+            { ref: "Lumen Gentium art. 26", text: "Uskup mempunyai kepenuhan sakramen Tahbisan, maka ia menjadi 'pengurus rahmat imamat tertinggi', terutama dalam Ekaristi..." }
+          ],
+          uasFocus: [
+            "Makna teologis kata kudus dan perbedaannya dengan aspek moral.",
+            "Riwayat singkat Santo Bernardinus Realino (Carpi 1530, Serikat Yesus, Lecce, wafat 2 Juli 1616).",
+            "Peran Ekaristi, Sakramen Baptis, dan pertobatan dalam hidup Gereja yang kudus."
+          ]
+        },
+        quiz: [
+          {
+            type: "mc",
+            q: "Kekudusan Gereja pertama-tama diartikan secara teologis, yaitu...",
+            options: ["Tidak pernah berbuat salah secara moral", "Menyangkut keberadaan dalam lingkup hidup Allah sebagai anugerah-Nya", "Hanya dimiliki oleh para kudus di surga", "Bergantung pada kekuatan manusia semata"],
+            answer: 1,
+            exp: "Modul menjelaskan bahwa kekudusan Gereja tidak terutama diartikan secara moral, tetapi secara teologis, menyangkut keberadaan dalam lingkup hidup Allah."
+          },
+          {
+            type: "mc",
+            q: "Santo Bernardinus Realino lahir di Carpi pada tahun 1530 dan wafat pada tanggal...",
+            options: ["2 Juli 1616", "4 Februari 2019", "8 November 2011", "24 Juli 2013"],
+            answer: 0,
+            exp: "Santo Bernardinus Realino meninggal dunia pada tanggal 2 Juli 1616 setelah berkarya 42 tahun di Lecce."
+          },
+          {
+            type: "tf",
+            q: "Benar atau Salah: Meski individu-individu warga Gereja rapuh dan terkadang jatuh dalam dosa, Gereja terus menjadi tanda dan sarana kekudusan.",
+            options: ["Benar", "Salah"],
+            answer: 0,
+            exp: "Benar. Modul menyatakan meski individu warga Gereja rapuh dan berdosa, Gereja terus menjadi tanda dan sarana kekudusan."
+          },
+          {
+            type: "mc",
+            q: "Ayat Kitab Suci yang berbunyi 'Karena itu haruslah kamu sempurna, sama seperti Bapamu yang di sorga adalah sempurna' terdapat dalam...",
+            options: ["Matius 5:48", "Roma 1:7", "Efesus 5:25-26", "1 Yohanes 2:20"],
+            answer: 0,
+            exp: "Kutipan tersebut berasal dari Matius 5:48."
+          },
+          {
+            type: "mc",
+            q: "Melalui Sakramen apakah setiap anggota Gereja dibebaskan dari dosa asal dan dipersatukan ke dalam 'umat kudus Allah'?",
+            options: ["Sakramen Baptis", "Sakramen Penguatan", "Sakramen Tobat", "Sakramen Tahbisan"],
+            answer: 0,
+            exp: "Melalui Sakramen Baptis kita dibebaskan dari dosa asal dan dipersatukan ke dalam Gereja sebagai umat kudus Allah."
+          }
+        ]
+      },
+      {
+        id: 5,
+        shortTitle: "Sifat Gereja yang Katolik",
+        title: "BAB 5: Gereja yang Katolik",
+        kd: "KD 3.2 (Sifat Gereja – Part 3)",
+        icon: "🌍",
+        summary: "Memahami arti Latin 'catholicus' (universal/umum) sejak abad ke-II M (St. Ignatius dari Antiokia), kisah Simpul Persaudaraan Kardinal Bergoglio (November 2012), dan LG art. 13.",
+        steps: {
+          story: "Ketika menjadi Uskup Agung Buenos Aires, Kardinal Jorge Mario Bergoglio dikenal sebagai 'pembuka pintu' yang menjalin dialog dan persaudaraan dengan berbagai tradisi kepercayaan lain di Argentina, termasuk berkunjung ke masjid, menghadiri acara komunitas Yahudi, dan bertemu denominasi Kristen. Pada November 2012, ia mengundang perwakilan Islam, Yahudi, Ortodoks, dan denominasi Kristen Evangelis ke Katedral Buenos Aires untuk berdoa bersama demi perdamaian di Timur Tengah.",
+          objectives: [
+            "Menjelaskan arti kata 'Katolik' ('catholicus') dan sejarah awalnya sejak abad ke-II M pada masa St. Ignatius dari Antiokia.",
+            "Memahami makna kekatolikan Gereja berdasarkan Lumen Gentium art. 13 dan kutipan Kitab Suci terkait.",
+            "Menguraikan cara mewujudkan sifat Gereja yang Katolik secara dinamis di tengah masyarakat."
+          ],
+          basicConcept: "Kata 'Katolik' berasal dari bahasa Latin 'catholicus' yang berarti universal atau umum, dipakai sejak awal abad ke-II Masehi pada masa St. Ignatius dari Antiokia menjadi Uskup. Ciri Katolik mengandung arti Gereja yang utuh, lengkap, tidak hanya setengah atau sebagian, mencakup semua orang yang dibaptis secara Katolik di seluruh dunia, dan menegaskan tidak adanya sekte-sekte dalam Gereja Katolik.",
+          deepDive: "Lumen Gentium art. 13 menegaskan bahwa satu Umat Allah hidup di tengah segala bangsa di dunia dan memperoleh warganya dari segala bangsa (bdk. Yoh 11:52; Ibr 1:2; Kis 1:42; 1Ptr 4:10). Gereja memajukan dan menampung segala kemampuan, kekayaan, dan adat istiadat bangsa-bangsa sejauh itu baik, serta memurnikan, menguatkan, dan mengangkatnya tanpa mengurangi kesejahteraan materiil bangsa mana pun. Kekatolikan tampak pada rahmat dan keselamatan yang ditawarkan serta ajaran iman yang bersifat umum. Keterbukaan ini tidak berarti Gereja meleburkan diri hingga kehilangan identitas; identitas Gereja bersifat dinamis dan terbuka terhadap budaya, adat istiadat, agama lain, serta kerja sama demi nilai-nilai luhur dan dunia yang lebih baik.",
+          analogy: "Seperti sikap 'pembuka pintu' yang menyambut siapa saja yang berkehendak baik dalam persaudaraan umat manusia, Gereja terbuka menampung kekayaan dan adat istiadat bangsa yang baik sambil memurnikannya tanpa kehilangan jati dirinya.",
+          dailyExample: "Bersikap terbuka dan menghormati kebudayaan, adat istiadat, dan agama lain, serta bekerja sama dengan pihak mana pun yang berkehendak baik untuk mewujudkan nilai-nilai luhur dan perdamaian.",
+          uasPoints: [
+            "Katolik berasal dari bahasa Latin 'catholicus' yang berarti universal atau umum, dipakai sejak awal abad ke-II M pada masa St. Ignatius dari Antiokia.",
+            "Lumen Gentium art. 13: Gereja hidup di tengah segala bangsa, menampung dan memurnikan kemampuan, kekayaan, dan adat istiadat bangsa yang baik.",
+            "Kardinal Bergoglio pada November 2012 mengundang pemuka agama lain di Buenos Aires berdoa bersama di Katedral Buenos Aires.",
+            "Sifat Katolik bersifat dinamis: terbuka bagi dunia dan yang berkehendak baik, namun tetap mempertahankan identitas dirinya."
+          ],
+          misconceptions: "Menyangka bahwa keterbukaan Gereja yang Katolik berarti meleburkan diri ke dalam dunia atau mengabaikan identitas iman, atau mengira 'Katolik' hanya sekadar label tanpa makna universal.",
+          conclusion: "Gereja yang Katolik bersifat universal, terbuka bagi segala bangsa, budaya, dan kerja sama demi kebaikan bersama, sambil tetap mempertahankan identitas dan imannya.",
+          reflection: "Bagaimana kamu dapat bersikap terbuka, menghormati adat istiadat yang baik, dan menjalin persaudaraan dengan sesama yang berbeda latar belakang?"
+        },
+        smartNotes: {
+          terms: [
+            { term: "Catholicus", def: "Bahasa Latin yang berarti universal atau umum; dipakai sejak awal abad ke-II M pada masa St. Ignatius dari Antiokia." },
+            { term: "Identitas Dinamis Gereja", def: "Keterbukaan Gereja terhadap segala bangsa dan budaya yang baik tanpa kehilangan jati diri dan imannya." }
+          ],
+          quotes: [
+            { ref: "Lumen Gentium art. 13", text: "Gereja memajukan dan menampung segala kemampuan, kekayaan dan adat istiadat bangsa-bangsa sejauh itu baik; tetapi dengan menampungnya juga memurnikan, menguatkan serta mengangkatnya." },
+            { ref: "1 Petrus 4:10", text: "Layanilah seorang akan yang lain, sesuai dengan kurnia yang telah diperoleh setiap orang, sebagai pengurus aneka rahmat Allah yang baik." }
+          ],
+          uasFocus: [
+            "Arti 'catholicus' dan awal penggunaannya (abad ke-II M, St. Ignatius dari Antiokia).",
+            "Ajaran Lumen Gentium art. 13 tentang sikap Gereja terhadap bangsa, budaya, dan adat istiadat.",
+            "Kisah pertemuan doa bersama para pemimpin agama di Katedral Buenos Aires (November 2012)."
+          ]
+        },
+        quiz: [
+          {
+            type: "mc",
+            q: "Kata 'Katolik' berasal dari bahasa Latin 'catholicus' yang berarti...",
+            options: ["Universal atau umum", "Kudus dan murni", "Tertutup dan khusus", "Kuno dan tetap"],
+            answer: 0,
+            exp: "Catholicus berasal dari bahasa Latin yang berarti universal atau umum."
+          },
+          {
+            type: "mc",
+            q: "Nama 'Katolik' sudah dipakai sejak awal abad ke-II Masehi pada masa...",
+            options: ["St. Ignatius dari Antiokia", "St. Bernardinus Realino", "St. Petrus", "Paus Fransiskus"],
+            answer: 0,
+            exp: "Modul mencatat nama ini sudah dipakai sejak awal abad ke-II M, pada masa St. Ignatius dari Antiokia menjadi Uskup."
+          },
+          {
+            type: "tf",
+            q: "Benar atau Salah: Kekatolikan Gereja berarti Gereja meleburkan diri ke dalam dunia sehingga kehilangan identitas dirinya.",
+            options: ["Benar", "Salah"],
+            answer: 1,
+            exp: "Salah. Modul menegaskan kekatolikan tidak berarti Gereja meleburkan diri ke dalam dunia; dalam keterbukaan itu Gereja tetap mempertahankan identitas dirinya."
+          },
+          {
+            type: "mc",
+            q: "Pada November 2012 di Katedral Buenos Aires, Kardinal Bergoglio mengundang para pemimpin agama lain untuk...",
+            options: ["Membentuk organisasi baru", "Berdoa bersama demi perdamaian", "Menyusun hukum negara", "Mengganti tata liturgi"],
+            answer: 1,
+            exp: "Pada November 2012, Bergoglio mengundang perwakilan Islam, Yahudi, Ortodoks, dan denominasi Kristen Evangelis ke Katedral Buenos Aires untuk berdoa bersama."
+          },
+          {
+            type: "mc",
+            q: "Menurut Lumen Gentium art. 13, terhadap adat istiadat bangsa-bangsa yang baik, Gereja...",
+            options: ["Menolaknya secara umum", "Memajukan, menampung, memurnikan, menguatkan, serta mengangkatnya", "Mengabaikannya", "Menyeragamkannya dengan satu budaya"],
+            answer: 1,
+            exp: "Lumen Gentium art. 13 menyatakan Gereja memajukan dan menampung segala kemampuan, kekayaan, dan adat istiadat bangsa-bangsa sejauh itu baik, serta memurnikan, menguatkan, dan mengangkatnya."
+          }
+        ]
+      },
+      {
+        id: 6,
+        shortTitle: "Sifat Gereja yang Apostolik",
+        title: "BAB 6: Gereja yang Apostolik",
+        kd: "KD 3.2 (Sifat Gereja – Part 4)",
+        icon: "📜",
+        summary: "Memahami makna Gereja yang Apostolik, suksesi apostolik melalui Sakramen Tahbisan Suci, Magisterium Gereja, kisah Habemus Papam (Paus Fransiskus), Mat 28:19-20, dan LG art. 23.",
+        steps: {
+          story: "Pada pukul 19.07 waktu Roma, asap putih ('fumata bianca') mengepul dari cerobong Kapel Sistina di Vatikan, disusul dentang lonceng Basilika Santo Petrus. Pada pukul 20.10, Kardinal Jean-Louis Tauran sebagai Kardinal Proto Diakon mengumumkan terpilihnya Jorge Mario Bergoglio yang mengenakan nama Paus Fransiskus ('Habemus Papam'). Dalam sambutannya, Paus Fransiskus menyebut Konklaf menghadiahkan seorang Uskup kepada Roma, mengajak umat berdoa bagi Uskup Emeritus Benediktus XVI serta bagi dirinya sebelum melimpahkan berkat Urbi et Orbi bagi Kota Roma dan dunia.",
+          objectives: [
+            "Menjelaskan makna Gereja yang Apostolik dan hubungannya dengan para Rasul serta Gereja Perdana.",
+            "Memahami Suksesi Apostolik, Sakramen Tahbisan Suci, dan Magisterium Gereja di bawah bimbingan Roh Kudus.",
+            "Mengaitkan Amanat Agung (Mat 28:19-20) dan Lumen Gentium art. 23 dengan tugas pewartaan dan kesatuan Uskup setempat serta Gereja universal."
+          ],
+          basicConcept: "Kristus mendirikan Gereja dan mempercayakan otoritas-Nya kepada para Rasul (dan otoritas khusus kepada St. Petrus sebagai Paus Pertama dan Uskup Roma). Otoritas ini diwariskan melalui Sakramen Tahbisan Suci dalam suksesi apostolik secara terus-menerus oleh serangkaian uskup. Gereja yang apostolik berarti warisan iman dalam Kitab Suci dan Tradisi Suci dilestarikan, diajarkan, dan diwariskan oleh para Rasul, serta dijaga oleh Magisterium Gereja (otoritas mengajar Gereja) yang dilindungi Roh Kudus dari kesalahan.",
+          deepDive: "Berdasarkan Mat 28:19-20 ('Karena itu pergilah, jadikanlah semua bangsa murid-Ku...'), perintah mewartakan kebenaran yang menyelamatkan diterima Gereja dari para Rasul dan dilaksanakan sampai ke ujung bumi. Menurut Lumen Gentium art. 23, Imam Agung di Roma (pengganti Petrus) menjadi dasar kesatuan para Uskup maupun kaum beriman, sedangkan masing-masing Uskup menjadi dasar kesatuan Gereja khususnya. Hubungan historis Gereja sekarang dengan Gereja para Rasul bukanlah sekadar 'estafet' pergantian orang atau terpaku pada masa lalu, melainkan kelangsungan iman dan pengakuan yang dinamis di bawah bimbingan Roh Kudus. Keapostolikan tampak dalam legitimasi fungsi dan kuasa hierarki dari para Rasul, ajaran yang berasal dari kesaksian para Rasul, serta ibadat dan struktur yang berakar pada para Rasul.",
+          analogy: "Kelangsungan iman Gereja apostolik bukanlah sekadar pergantian pemain secara mekanis, melainkan kesinambungan iman dan pengakuan yang hidup dan dinamis berakar pada para Rasul hingga masa kini di bawah bimbingan Roh Kudus.",
+          dailyExample: "Berpegang pada iman yang bersumber dari Kitab Suci dan Tradisi Suci, mendoakan Paus dan para Uskup, serta turut mewartakan kabar sukacita dalam kehidupan sehari-hari.",
+          uasPoints: [
+            "Suksesi Apostolik: cara pelayanan Gereja yang diturunkan secara terus-menerus dari para Rasul kepada penerusnya (serangkaian uskup) melalui Sakramen Tahbisan Suci.",
+            "Magisterium Gereja: otoritas mengajar Gereja yang dipercayakan kepada para Rasul dan penerus mereka di bawah bimbingan Roh Kudus.",
+            "Amanat Agung terdapat dalam Matius 28:19-20; Lumen Gentium art. 23 menguraikan hubungan Uskup setempat dan Gereja universal.",
+            "Gereja yang apostolik tidak terpaku pada Gereja Perdana, melainkan berkembang dinamis di bawah Roh Kudus sebagai kelangsungan iman dan pengakuan."
+          ],
+          misconceptions: "Mengira seseorang mentahbiskan atau memaklumkan dirinya sendiri (padahal dipanggil Gereja dan ditahbiskan dalam persatuan dengan Paus), atau mengira Gereja apostolik harus kaku dan terpaku pada masa lalu.",
+          conclusion: "Gereja yang Apostolik berakar pada kesaksian iman para Rasul, diteruskan melalui suksesi apostolik dan Magisterium di bawah bimbingan Roh Kudus, serta terus mewartakan Injil secara dinamis hingga akhir zaman.",
+          reflection: "Bagaimana kamu dapat ikut menjadi pewarta kabar sukacita sesuai Amanat Agung Tuhan di tengah lingkunganmu?"
+        },
+        smartNotes: {
+          terms: [
+            { term: "Suksesi Apostolik", def: "Cara pelayanan Gereja Katolik yang diturunkan dari para Rasul kepada penerusnya secara terus-menerus oleh serangkaian uskup melalui Sakramen Tahbisan Suci." },
+            { term: "Magisterium Gereja", def: "Otoritas mengajar Gereja yang dipercayakan kepada para Rasul dan penerus mereka, dilestarikan dan dibela di bawah bimbingan Roh Kudus." },
+            { term: "Fumata Bianca & Urbi et Orbi", def: "Fumata bianca berarti asap putih tanda Paus terpilih; Urbi et Orbi berarti berkat bagi Kota Roma dan seluruh dunia." }
+          ],
+          quotes: [
+            { ref: "Matius 28:19-20", text: "Karena itu pergilah, jadikanlah semua bangsa murid-Ku dan baptislah mereka dalam nama Bapa dan Anak dan Roh Kudus, dan ajarlah mereka melakukan segala sesuatu yang telah Kuperintahkan kepadamu." }
+          ],
+          uasFocus: [
+            "Pengertian Suksesi Apostolik dan Magisterium Gereja.",
+            "Isi Amanat Agung (Mat 28:19-20) dan pokok Lumen Gentium art. 23.",
+            "Aspek tampak keapostolikan Gereja (legitimasi kuasa hierarki, ajaran, serta ibadat dan struktur)."
+          ]
+        },
+        quiz: [
+          {
+            type: "mc",
+            q: "Cara pelayanan Gereja Katolik yang diturunkan dari para Rasul kepada penerusnya secara terus-menerus oleh serangkaian uskup melalui Sakramen Tahbisan Suci disebut...",
+            options: ["Suksesi apostolik", "Kolegialitas", "Ekumenisme", "Kebiaraan"],
+            answer: 0,
+            exp: "Modul mendefinisikan Suksesi Apostolik sebagai cara pelayanan Gereja Katolik yang diturunkan dari para Rasul kepada penerusnya secara terus-menerus oleh serangkaian uskup."
+          },
+          {
+            type: "mc",
+            q: "Otoritas mengajar Gereja yang dipercayakan kepada para Rasul dan penerus mereka serta dilindungi Roh Kudus dari kesalahan disebut...",
+            options: ["Magisterium Gereja", "Dewan Kardinal", "Paroki", "Katekumenat"],
+            answer: 0,
+            exp: "Magisterium Gereja adalah otoritas mengajar Gereja yang dipercayakan kepada para Rasul dan penerus mereka."
+          },
+          {
+            type: "tf",
+            q: "Benar atau Salah: Gereja yang apostolik berarti Gereja terpaku pada Gereja Perdana dan tidak boleh berkembang secara dinamis.",
+            options: ["Benar", "Salah"],
+            answer: 1,
+            exp: "Salah. Modul menegaskan Gereja yang apostolik tidak berarti terpaku pada Gereja Perdana; Gereja tetap berkembang di bawah bimbingan Roh Kudus secara dinamis."
+          },
+          {
+            type: "mc",
+            q: "Perintah resmi Kristus kepada para Rasul untuk menjadikan semua bangsa murid-Nya dan membaptis mereka tertulis dalam...",
+            options: ["Matius 28:19-20", "Matius 5:48", "Yohanes 21:15-19", "Kisah Para Rasul 2:41-47"],
+            answer: 0,
+            exp: "Perintah tersebut terdapat dalam Matius 28:19-20."
+          },
+          {
+            type: "mc",
+            q: "Asap putih yang mengepul dari cerobong Kapel Sistina sebagai tanda Paus baru telah terpilih disebut...",
+            options: ["Fumata bianca", "Vicaris Christi", "Servus servorum dei", "Laikos"],
+            answer: 0,
+            exp: "Fumata bianca berarti asap putih."
+          }
+        ]
+      },
+      {
+        id: 7,
+        shortTitle: "Peran Hierarki dalam Gereja",
+        title: "BAB 7: Peran Hierarki dalam Gereja Katolik",
+        kd: "KD 3.3 (Bagian Pertama)",
+        icon: "👑",
+        summary: "Memahami makna hierarki, kisah Tahbisan Mgr. Yohanes Harun Yuwono sebagai Uskup Tanjungkarang (Kamis 10/10), Yoh 21:15-19, LG art. 18, 20, 22, 27, 29, struktur (Paus, Uskup, Imam, Diakon), peran Kardinal, dan kepemimpinan melayani.",
+        steps: {
+          story: "Pada hari Kamis (10/10) di lapangan Kompleks Sekolah Xaverius Pahoman, Bandar Lampung, dilangsungkan misa tahbisan Mgr. Yohanes Harun Yuwono sebagai Uskup Tanjungkarang dengan Uskup Penahbis Mgr. Aloysius Sudarso SCJ didampingi Mgr. Anicetus Sinaga OFMCap dan Mgr. Hilarius Moa Nurak SVD. Motto yang dipilih Mgr. Yuwono adalah 'Non Est Personarum Acceptor Deus' (Kis 10:34). Duta Besar Vatikan Mgr. Antonio Guido Filipazzi mengingatkan bahwa menjadi Uskup bukanlah menjadi manajer atau penguasa, melainkan gembala seperti Yesus.",
+          objectives: [
+            "Menjelaskan arti kata 'hierarki' dan dasar kepemimpinan dalam Gereja.",
+            "Memahami panggilan menjadi gembala umat berdasarkan Yohanes 21:15-19 dan ajaran Lumen Gentium (art. 18, 20, 22, 27, 29).",
+            "Membedakan tugas Paus, Uskup, Imam, Diakon, serta kedudukan Kardinal dan corak kepemimpinan melayani."
+          ],
+          basicConcept: "Kata 'Hierarki' berasal dari bahasa Yunani 'hierarchy' yang berarti 'asal usul suci atau tata susunan' (jabatan/hieros suci/archos). Struktur hierarkis terdiri dari dewan para Uskup dengan Paus sebagai kepalanya, serta para Imam dan Diakon sebagai pembantu Uskup. Dalam tingkatan hierarki tertahbis (hierarchia ordinis) terdapat Uskup, Imam, dan Diakon; menurut yurisdiksi (hierarchia yurisdictionis), yurisdiksi ada pada Paus dan para Uskup (kolegialitas).",
+          deepDive: "Dalam Yoh 21:15-19, Yesus menanyakan kasih Simon Petrus tiga kali sebelum berpesan 'Gembalakanlah domba-domba-Ku', sedangkan domba-domba itu tetap milik Kristus sendiri. Dewan para Uskup menggantikan para Rasul (LG 18, 20) dan hanya berwibawa bila bersatu dengan Paus (pengganti Petrus) sebagai kepala (LG 22). Uskup membimbing Gereja khusus sebagai pemersatu dalam pewartaan, perayaan, dan pelayanan (LG 27). Imam adalah wakil/pembantu umum Uskup (LG 28, PO 4, PO 6). Diakon ditumpangi tangan bukan untuk imamat melainkan untuk pelayanan—sebagai pembantu khusus Uskup dalam liturgi, sabda, dan amal kasih (LG 29). Kardinal bukan jabatan/struktur hierarkis, melainkan penasihat dan pembantu Paus (maksimal 120 orang di bawah usia 80 tahun yang berhak memilih Paus). Kepemimpinan Gereja adalah panggilan khusus yang bersifat melayani, bukan untuk dilayani; Paus disebut 'Servus Servorum Dei' ('hamba dari hamba-hamba Allah').",
+          analogy: "Pemimpin dalam Gereja bukan seperti penguasa atau manajer duniawi yang mencari kekuasaan, melainkan seperti gembala yang melayani dan mengikuti teladan Gembala Baik yang datang bukan untuk dilayani melainkan untuk melayani.",
+          dailyExample: "Menghormati dan mendoakan Paus, para Uskup, Imam, dan Diakon agar setia menuntun umat, serta mendukung karya penggembalaan dan persaudaraan di paroki.",
+          uasPoints: [
+            "Hierarki berasal dari bahasa Yunani 'hierarchy' ('asal usul suci atau tata susunan' / jabatan suci).",
+            "Tingkatan hierarki tertahbis (hierarchia ordinis): Uskup, Imam, dan Diakon; Paus adalah pengganti Petrus dan pemimpin Dewan para Uskup.",
+            "Imam adalah pembantu umum/wakil Uskup, sedangkan Diakon ditumpangi tangan bukan untuk imamat melainkan untuk pelayanan (pembantu khusus Uskup, LG 29).",
+            "Kardinal bukan struktur hierarkis, melainkan penasihat & pembantu Paus; jumlah pemilih Paus dibatasi 120 orang di bawah usia 80 tahun.",
+            "Kepemimpinan Gereja bersifat melayani (bukan dilayani); Paus disebut 'Servus Servorum Dei' ('hamba dari hamba-hamba Allah')."
+          ],
+          misconceptions: "Mengira Kardinal termasuk struktur hierarkis, mengira Diakon ditahbiskan untuk imamat, atau menganggap kepemimpinan Gereja seperti kekuasaan atau manajer duniawi.",
+          conclusion: "Hierarki dalam Gereja adalah panggilan dari Tuhan untuk memimpin dan melayani umat dalam pewartaan, perayaan, dan pelayanan dengan semangat 'Servus Servorum Dei'.",
+          reflection: "Sikap menghargai, mendoakan, dan bekerja sama seperti apa yang dapat kamu tunjukkan kepada para gembala di Gerejamu?"
+        },
+        smartNotes: {
+          terms: [
+            { term: "Hierarki (Hierarchy)", def: "Dari bahasa Yunani yang berarti 'asal usul suci atau tata susunan' (jabatan suci); hierarki tertahbis terdiri dari Uskup, Imam, dan Diakon." },
+            { term: "Servus Servorum Dei", def: "Sebutan bagi Paus yang berarti 'hamba dari hamba-hamba Allah', mencerminkan kepemimpinan yang melayani." },
+            { term: "Kardinal", def: "Bukan bagian struktur hierarkis; penasihat dan pembantu Paus (pemilih Paus dibatasi 120 orang di bawah usia 80 tahun)." }
+          ],
+          quotes: [
+            { ref: "Yohanes 21:15-19", text: "Simon, anak Yohanes, apakah engkau mengasihi Aku lebih dari pada mereka ini?... Gembalakanlah domba-domba-Ku." },
+            { ref: "Lumen Gentium art. 29", text: "Pada tingkat hierarki yang lebih rendah terdapat para Diakon, yang ditumpangi tangan 'bukan untuk Imamat, melainkan untuk pelayanan'." }
+          ],
+          uasFocus: [
+            "Arti hierarki, tingkatan tertahbis (Uskup, Imam, Diakon), dan perbedaan tugas Imam vs Diakon.",
+            "Kedudukan Kardinal dan batas jumlah/usia pemilih Paus (120 orang di bawah usia 80 tahun).",
+            "Makna 'Servus Servorum Dei' dan Yohanes 21:15-19."
+          ]
+        },
+        quiz: [
+          {
+            type: "mc",
+            q: "Kata 'Hierarki' berasal dari bahasa Yunani 'hierarchy' yang berarti...",
+            options: ["Asal usul suci atau tata susunan", "Dewan perwakilan umat", "Kumpulan kaum religius", "Persekutuan para kudus"],
+            answer: 0,
+            exp: "Dalam modul KD 3.3 (Part 1), kata 'Hierarki' berasal dari bahasa Yunani hierarchy yang berarti 'asal usul suci atau tata susunan'."
+          },
+          {
+            type: "mc",
+            q: "Menurut Lumen Gentium art. 29, pada tingkat hierarki yang lebih rendah terdapat para Diakon yang ditumpangi tangan...",
+            options: ["Untuk kekuasaan administratif", "'Bukan untuk Imamat, melainkan untuk pelayanan'", "Untuk menjadi kepala keuskupan", "Untuk memimpin Konsili Ekumenis"],
+            answer: 1,
+            exp: "LG art. 29 menegaskan Diakon ditumpangi tangan 'bukan untuk Imamat, melainkan untuk pelayanan'."
+          },
+          {
+            type: "tf",
+            q: "Benar atau Salah: Kardinal termasuk dalam struktur hierarkis dan jumlah pemilih Paus dibatasi 120 orang di bawah usia 80 tahun.",
+            options: ["Benar", "Salah"],
+            answer: 1,
+            exp: "Salah. Modul menegaskan bahwa Kardinal bukan jabaran/struktur hierarkis, melainkan penasihat dan pembantu Paus (dengan batas pemilih Paus 120 orang di bawah usia 80 tahun)."
+          },
+          {
+            type: "mc",
+            q: "Sebutan bagi Paus sebagai 'Servus Servorum Dei' berarti...",
+            options: ["Wakil tunggal semua Uskup", "Hamba dari hamba-hamba Allah", "Pemimpin tunggal dunia", "Guru besar Gereja"],
+            answer: 1,
+            exp: "Servus Servorum Dei berarti 'hamba dari hamba-hamba Allah'."
+          },
+          {
+            type: "mc",
+            q: "Motto yang dipilih oleh Mgr. Yohanes Harun Yuwono saat tahbisannya sebagai Uskup Tanjungkarang (Kamis 10/10) adalah...",
+            options: ["Non Est Personarum Acceptor Deus", "Servus Servorum Dei", "Urbi et Orbi", "Fumata Bianca"],
+            answer: 0,
+            exp: "Motto yang dipilih Mgr. Yohanes Harun Yuwono adalah 'Non Est Personarum Acceptor Deus' (Kis 10:34)."
+          }
+        ]
+      },
+      {
+        id: 8,
+        shortTitle: "Kaum Awam dalam Gereja",
+        title: "BAB 8: Kaum Awam dalam Gereja Katolik",
+        kd: "KD 3.3 (Bagian Kedua)",
+        icon: "🌱",
+        summary: "Memahami istilah 'Laikos' (bukan ahli), definisi teologis vs tipologis, kisah Ignatius Joseph Kasimo (Pahlawan Nasional 8 November 2011), LG art. 31 & 37, kerasulan eksternal & internal, serta hubungan partner kerja awam dan hierarki.",
+        steps: {
+          story: "Pada Selasa, 8 November 2011, pendiri Partai Katolik, Ignatius Joseph Kasimo, dianugerahi gelar Pahlawan Nasional oleh Presiden Susilo Bambang Yudhoyono. Murid Pater van Lith SJ di Sekolah Guru Muntilan ini pernah bekerja sebagai mandor perkebunan karet dan membela buruh yang ditindas sebelum menjadi guru pertanian. Terinspirasi Ajaran Sosial Gereja (ASG), ia memperjuangkan hak kemerdekaan di Volksraad (1931–1943) dan menyerukan kemerdekaan Indonesia dalam sidang Volksraad 19 Juli 1932.",
+          objectives: [
+            "Menjelaskan asal kata 'Awam' ('Laikos') serta membedakan definisi teologis dan tipologis.",
+            "Menguraikan ciri khas Kaum Awam (sifat sekular/keduniaan sebagai ragi) berdasarkan Lumen Gentium art. 31.",
+            "Membedakan kerasulan eksternal dan internal serta memahami hubungan partner kerja awam dan hierarki menurut Lumen Gentium art. 37."
+          ],
+          basicConcept: "Istilah 'Awam' diterjemahkan dari kata Yunani 'Laikos' yang berarti 'bukan ahli'. Menurut Lumen Gentium art. 31, Kaum Awam adalah semua orang beriman Kristiani kecuali mereka yang termasuk golongan Imam atau berstatus religius yang diakui dalam Gereja. Definisi teologis menyebut awam sebagai warga Gereja yang tidak ditahbiskan (mencakup biarawan/biarawati yang tidak ditahbiskan), sedangkan definisi tipologis (yang dipakai LG 31) menyebut awam sebagai warga Gereja yang tidak ditahbiskan dan bukan biarawan/biarawati.",
+          deepDive: "Ciri khas Kaum Awam adalah corak/sifat sekular atau keduniaannya: mengurusi hal-hal duniawi dan mengaturnya seturut kehendak Allah laksana ragi demi pengudusan dunia dari dalam (LG 31; bdk. Mat 20:1-16). Kerasulan Awam mencakup kerasulan eksternal (dalam tata dunia—keluarga dan masyarakat di bidang ipoleksosbudhankamnas) dan kerasulan internal (membangun jemaat/Gereja melalui tri tugas: nabiah seperti mengajar agama/katekis/pendalaman Kitab Suci; imamiah seperti memimpin doa, koor, prodiakon, putra altar; serta rajawi seperti anggota dewan paroki, ketua seksi/lingkungan). Menurut Lumen Gentium art. 37 (bdk. Ibr 13:1), awam dan hierarki memiliki martabat yang sama namun berbeda fungsi, saling bekerja sama sebagai partner kerja: awam berhak menerima sabda dan sakramen, menyampaikan pandangan secara jujur, tegas, bijaksana, dan hormat, serta mendoakan pemimpin; hierarki mengakui martabat, memberi kebebasan/keleluasaan berprakarsa, dan mempersatukan pelayanan.",
+          analogy: "Seperti ragi dalam adonan yang bekerja dari dalam (LG 31), Kaum Awam menyinari dan mengatur hal-hal duniawi dalam keluarga dan masyarakat dengan semangat Injil, serta bekerja sama secara setara martabat dengan hierarki.",
+          dailyExample: "Menghayati iman dalam kehidupan sehari-hari di keluarga, sekolah, dan masyarakat dengan menjunjung kebenaran dan keadilan seperti teladan I.J. Kasimo, serta ikut berperan aktif dalam kegiatan paroki atau lingkungan.",
+          uasPoints: [
+            "Awam berasal dari kata Yunani 'Laikos' ('bukan ahli'); definisi tipologis (LG 31) membedakannya dari imam dan biarawan/biarawati.",
+            "Ignatius Joseph Kasimo dianugerahi gelar Pahlawan Nasional pada 8 November 2011, berjuang di Volksraad (1931–1943), berpidato menyerukan kemerdekaan pada 19 Juli 1932, dan mendirikan Partai Katolik.",
+            "Ciri khas Kaum Awam adalah sifat keduniaan/sekular: menguduskan dunia dari dalam ibarat ragi (LG 31).",
+            "Kerasulan eksternal (tata dunia/ipoleksosbudhankamnas) dan kerasulan internal (nabiah, imamiah, rajawi); awam dan hierarki memiliki martabat sama namun berbeda fungsi (LG 37)."
+          ],
+          misconceptions: "Mengira kerasulan hanya terbatas pada kegiatan di dalam gedung gereja atau bersikap pasif menunggu perintah hierarki, atau mengira awam lebih rendah martabatnya daripada hierarki.",
+          conclusion: "Kaum Awam adalah bagian terbesar Gereja yang dipanggil menjadi ragi di tengah dunia dan partner kerja hierarki dalam membangun Kerajaan Allah.",
+          reflection: "Bagaimana kamu dapat menghayati iman secara nyata di tengah keluarga, pergaulan, dan masyarakat seperti teladan keberanian menyuarakan kebenaran?"
+        },
+        smartNotes: {
+          terms: [
+            { term: "Laikos", def: "Kata Yunani yang diterjemahkan sebagai 'Awam', berarti 'bukan ahli'." },
+            { term: "Definisi Teologis vs Tipologis", def: "Teologis: warga Gereja yang tidak ditahbiskan (termasuk biarawan/biarawati tak tertahbis); Tipologis (LG 31): warga Gereja yang tidak ditahbiskan dan bukan biarawan/biarawati." },
+            { term: "Kerasulan Eksternal & Internal", def: "Eksternal: kerasulan dalam tata dunia (keluarga & masyarakat/ipoleksosbudhankamnas); Internal: membangun Gereja melalui tugas nabiah, imamiah, dan rajawi." }
+          ],
+          quotes: [
+            { ref: "Lumen Gentium art. 31", text: "Kaum Awam wajib mencari kerajaan Allah, dengan mengurusi hal-hal yang fana dan mengaturnya seturut kehendak Allah... ibarat ragi membawa sumbangan mereka demi pengudusan dunia bagaikan dari dalam." },
+            { ref: "Lumen Gentium art. 37", text: "Dari pergaulan persaudaraan antara Kaum Awam dan para Gembala itu boleh diharapkan banyak manfaat bagi Gereja. Sebab dengan demikian para Awam diteguhkan kesadaran bertanggungjawab dan ditingkatkan semangat." }
+          ],
+          uasFocus: [
+            "Arti 'Laikos' dan perbedaan definisi teologis dan tipologis.",
+            "Data tentang I.J. Kasimo (Pahlawan Nasional 8 November 2011, Volksraad 1931–1943, pidato 19 Juli 1932, Partai Katolik).",
+            "Contoh tugas nabiah, imamiah, dan rajawi serta hubungan awam dan hierarki (LG 37)."
+          ]
+        },
+        quiz: [
+          {
+            type: "mc",
+            q: "Istilah 'Awam' diterjemahkan dari kata Yunani 'Laikos' yang berarti...",
+            options: ["Bukan ahli", "Pemimpin umat", "Pelayan altar", "Guru Kitab Suci"],
+            answer: 0,
+            exp: "Dalam modul KD 3.3 (Part 2), 'Laikos' berarti bukan ahli."
+          },
+          {
+            type: "mc",
+            q: "Ignatius Joseph Kasimo dianugerahi gelar Pahlawan Nasional oleh Presiden Susilo Bambang Yudhoyono pada tanggal...",
+            options: ["8 November 2011", "4 Februari 2019", "24 Juli 2013", "2 Juli 1616"],
+            answer: 0,
+            exp: "I.J. Kasimo dianugerahi gelar Pahlawan Nasional pada Selasa, 8 November 2011."
+          },
+          {
+            type: "tf",
+            q: "Benar atau Salah: Menurut Lumen Gentium art. 31, ciri khas dan istimewa Kaum Awam adalah sifat keduniaannya.",
+            options: ["Benar", "Salah"],
+            answer: 0,
+            exp: "Benar. LG art. 31 menyatakan ciri khas dan istimewa Kaum Awam yakni sifat keduniaannya."
+          },
+          {
+            type: "mc",
+            q: "Mengajar agama sebagai katekis atau memimpin pendalaman Kitab Suci termasuk partisipasi Kaum Awam dalam tugas...",
+            options: ["Nabiah (pewarta sabda)", "Imamiah", "Rajawi", "Eksternal"],
+            answer: 0,
+            exp: "Mengajar agama, menjadi katekis, dan memimpin pendalaman Kitab Suci termasuk dalam tugas nabiah."
+          },
+          {
+            type: "mc",
+            q: "Sidang Volksraad ketika I.J. Kasimo menyerukan kemerdekaan untuk bangsa Indonesia berlangsung pada tanggal...",
+            options: ["19 Juli 1932", "3 Februari 2019", "10 Oktober 2013", "23 Juli 2013"],
+            answer: 0,
+            exp: "Pidato terkenalnya menyerukan kemerdekaan untuk bangsa Indonesia disampaikan dalam sidang Volksraad pada 19 Juli 1932."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATA FLASHCARD & SIMULASI UAS (25 SOAL SESUAI 8 BAB MODUL)
+    // =========================================================================
+    const FLASHCARDS = CHAPTERS.flatMap(ch =>
+      ch.smartNotes.terms.map(t => ({ chapterId: ch.id, chapterTitle: ch.shortTitle, term: t.term, def: t.def }))
+    );
+
+    const UAS_QUESTIONS = [
+      { ch: 1, q: "Kata 'Gereja' berasal dari bahasa Portugis 'Igreja' dan bahasa Yunani 'ekklesia' yang berarti...", options: ["Bangunan tempat ibadah", "Mereka yang dipanggil, kaum atau golongan tertentu", "Dewan para rasul", "Umat pilihan Allah"], answer: 1, exp: "Ekklesia berarti 'mereka yang dipanggil, kaum atau golongan tertentu'." },
+      { ch: 1, q: "Paham baru Gereja sebagai persekutuan Umat Allah mulai diperkenalkan sejak...", options: ["Konsili Vatikan II (1962–1965)", "Konsili Nikea (325)", "Konsili Konstantinopel I (381)", "Abad ke-2 Masehi"], answer: 0, exp: "Paham baru Gereja sebagai Umat Allah mulai diperkenalkan sejak Konsili Vatikan II (1962–1965)." },
+      { ch: 1, q: "Tiga kaul yang diucapkan oleh para biarawan-biarawati sebagai tanda hidup membiara adalah...", options: ["Kemiskinan, ketaatan, dan kemurnian", "Kesederhanaan, ketaatan, dan kasih", "Kemiskinan, kejujuran, dan pelayanan", "Ketaatan, kerendahan hati, dan persaudaraan"], answer: 0, exp: "Biarawan-biarawati mengucapkan kaul kemiskinan, ketaatan, dan kemurnian." },
+      { ch: 2, q: "Paus Fransiskus mengadakan kunjungan bersejarah ke Uni Emirat Arab (UEA) pada tanggal...", options: ["3 Februari 2019", "24 Juli 2013", "8 November 2011", "19 Juli 1932"], answer: 0, exp: "Kunjungan bersejarah Paus Fransiskus ke UEA berlangsung pada 3 Februari 2019." },
+      { ch: 2, q: "Pada 4 Februari 2019 di Abu Dhabi, Paus Fransiskus bersama Imam Besar Al-Azhar Sheikh Ahmed el-Tayeb menandatangani...", options: ["The Document on Human Fraternity for World Peace and Living Together", "Lumen Gentium", "Gaudium et Spes", "Katekismus Gereja Katolik"], answer: 0, exp: "Dokumen Abu Dhabi tersebut ditandatangani pada 4 Februari 2019." },
+      { ch: 2, q: "Gereja hadir di dunia dengan persekutuan yang terbuka artinya Gereja hadir...", options: ["Hanya untuk anggota yang dibaptis", "Bukan untuk dirinya sendiri, melainkan untuk dunia", "Dengan menutup diri dari perbedaan", "Hanya sebagai lembaga sosial"], answer: 1, exp: "Gereja hadir di dunia bukan untuk dirinya sendiri, melainkan untuk dunia." },
+      { ch: 3, q: "Kredo berasal dari kata Latin 'credere' yang berarti...", options: ["Percaya", "Berharap", "Mengasihi", "Bersatu"], answer: 0, exp: "Credere berasal dari bahasa Latin yang berarti percaya." },
+      { ch: 3, q: "Menurut KGK art. 813, tiga alasan Gereja itu satu adalah menurut asalnya (Tritunggal Mahakudus), pendirinya (Yesus Kristus), dan jiwanya yaitu...", options: ["Roh Kudus", "Para Rasul", "Paus", "Syahadat"], answer: 0, exp: "KGK art. 813 menyebut Gereja satu menurut asalnya (Tritunggal Mahakudus), pendirinya (Yesus Kristus), dan jiwanya (Roh Kudus)." },
+      { ch: 3, q: "Dalam kesatuan Gereja, hierarki sering dilihat sebagai prinsip kesatuan...", options: ["Lahiriah", "Batiniah", "Moral", "Pribadi"], answer: 0, exp: "Iman merupakan prinsip kesatuan batiniah, sedangkan hierarki merupakan prinsip kesatuan lahiriah." },
+      { ch: 3, q: "Misa pembukaan World Youth Day (WYD) di Pantai Copacabana, Brasil berlangsung pada...", options: ["24 Juli 2013", "4 Februari 2019", "8 November 2011", "2 Juli 1616"], answer: 0, exp: "WYD di Pantai Copacabana, Brasil dibuka pada Rabu, 24 Juli 2013." },
+      { ch: 4, q: "Kekudusan Gereja pertama-tama diartikan secara teologis, yaitu...", options: ["Menyangkut keberadaan dalam lingkup hidup Allah", "Tidak pernah jatuh dalam dosa secara moral", "Hanya berlaku bagi biarawan/biarawati", "Diperoleh tanpa anugerah Allah"], answer: 0, exp: "Kekudusan Gereja terutama diartikan secara teologis, menyangkut keberadaan dalam lingkup hidup Allah." },
+      { ch: 4, q: "Santo Bernardinus Realino lahir di Carpi (1530), bergabung dengan Serikat Yesus, dan wafat pada...", options: ["2 Juli 1616", "8 November 2011", "3 Februari 2019", "19 Juli 1932"], answer: 0, exp: "Santo Bernardinus Realino wafat pada tanggal 2 Juli 1616." },
+      { ch: 4, q: "Menurut Lumen Gentium art. 26, Uskup menjadi pengurus rahmat imamat tertinggi terutama dalam...", options: ["Ekaristi", "Perkawinan", "Perminyakan orang sakit", "Pengakuan iman"], answer: 0, exp: "LG art. 26 menyebutkan Uskup menjadi pengurus rahmat imamat tertinggi terutama dalam Ekaristi." },
+      { ch: 5, q: "Kata 'Katolik' berasal dari bahasa Latin 'catholicus' yang berarti...", options: ["Universal atau umum", "Tertutup dan khusus", "Tunggal dan kaku", "Lokal dan terbatas"], answer: 0, exp: "Catholicus berarti universal atau umum." },
+      { ch: 5, q: "Istilah 'Katolik' sudah dipakai sejak awal abad ke-II Masehi pada masa...", options: ["St. Ignatius dari Antiokia", "St. Bernardinus Realino", "I.J. Kasimo", "Mgr. Harun Yuwono"], answer: 0, exp: "Istilah Katolik dipakai sejak awal abad ke-II M pada masa St. Ignatius dari Antiokia." },
+      { ch: 5, q: "Menurut Lumen Gentium art. 13, sikap Gereja terhadap kemampuan, kekayaan, dan adat istiadat bangsa-bangsa sejauh itu baik adalah...", options: ["Memajukan, menampung, serta memurnikan, menguatkan, dan mengangkatnya", "Menolaknya seluruhnya", "Meleburkan diri hingga hilang identitas", "Menggantinya dengan aturan tunggal"], answer: 0, exp: "LG art. 13 menegaskan Gereja memajukan dan menampung adat istiadat bangsa sejauh baik, serta memurnikan, menguatkan, dan mengangkatnya." },
+      { ch: 6, q: "Suksesi Apostolik adalah cara pelayanan Gereja Katolik yang diturunkan dari para Rasul kepada penerusnya secara terus-menerus melalui...", options: ["Sakramen Tahbisan Suci", "Pemilihan umum umat", "Pengangkatan politik", "Dewan paroki"], answer: 0, exp: "Otoritas dan pelayanan diwariskan melalui Sakramen Tahbisan Suci dalam suksesi apostolik." },
+      { ch: 6, q: "Otoritas mengajar Gereja yang dipercayakan kepada para Rasul dan penerus mereka serta dilindungi Roh Kudus disebut...", options: ["Magisterium Gereja", "Syahadat Pendek", "Dewan Paroki", "Kelompok Kategorial"], answer: 0, exp: "Magisterium Gereja adalah otoritas mengajar Gereja." },
+      { ch: 6, q: "Perintah resmi Kristus kepada para Rasul untuk menjadikan semua bangsa murid-Nya terdapat dalam...", options: ["Matius 28:19-20", "Matius 5:48", "Yohanes 17:11", "Roma 1:7"], answer: 0, exp: "Amanat pengutusan tersebut terdapat dalam Matius 28:19-20." },
+      { ch: 7, q: "Kata 'Hierarki' berasal dari bahasa Yunani 'hierarchy' yang berarti...", options: ["Asal usul suci atau tata susunan", "Pelayanan umat awam", "Persekutuan para kudus", "Kehidupan membiara"], answer: 0, exp: "Hierarchy berasal dari bahasa Yunani yang berarti 'asal usul suci atau tata susunan'." },
+      { ch: 7, q: "Menurut Lumen Gentium art. 29, pada tingkat hierarki yang lebih rendah terdapat para Diakon yang ditumpangi tangan...", options: ["Bukan untuk Imamat, melainkan untuk pelayanan", "Untuk menjadi pengganti Paus", "Untuk memimpin Konsili", "Hanya untuk urusan keuangan"], answer: 0, exp: "LG art. 29 menyatakan Diakon ditumpangi tangan 'bukan untuk Imamat, melainkan untuk pelayanan'." },
+      { ch: 7, q: "Sebutan bagi Paus sebagai 'Servus Servorum Dei' berarti...", options: ["Hamba dari hamba-hamba Allah", "Penguasa tunggal dunia", "Pemimpin politik umat", "Ketua Dewan Kardinal"], answer: 0, exp: "Servus Servorum Dei berarti 'hamba dari hamba-hamba Allah'." },
+      { ch: 8, q: "Istilah 'Awam' diterjemahkan dari kata Yunani 'Laikos' yang berarti...", options: ["Bukan ahli", "Pemimpin umat", "Pelayan suci", "Pengajar resmi"], answer: 0, exp: "Laikos berarti 'bukan ahli'." },
+      { ch: 8, q: "Ignatius Joseph Kasimo dianugerahi gelar Pahlawan Nasional pada tanggal...", options: ["8 November 2011", "10 Oktober 2013", "4 Februari 2019", "24 Juli 2013"], answer: 0, exp: "I.J. Kasimo dianugerahi gelar Pahlawan Nasional pada 8 November 2011." },
+      { ch: 8, q: "Menurut Lumen Gentium art. 31, ciri khas Kaum Awam adalah sifat keduniaannya untuk menguduskan dunia dari dalam ibarat...", options: ["Ragi", "Gembala", "Takhta", "Hukum"], answer: 0, exp: "LG art. 31 menyebutkan Kaum Awam ibarat ragi yang membawa sumbangan demi pengudusan dunia dari dalam." }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'agama_katolik_uas_v1';
+    let state = {
+      view: 'home', // home | map | chapter | flashcards | uas | eval
+      currentChapterId: 1,
+      chapterTab: 'story', // story | notes | quiz
+      completedChapters: [], // array of chapter IDs
+      bookmarks: [], // array of chapter IDs
+      quizScores: {}, // { [chId]: scorePercent }
+      reflections: {}, // { [chId]: text }
+      uasHistory: [], // [{ date, score, total, wrongList }]
+      masteredFlashcards: [], // array of terms
+      chapterVideos: {}, // { [chId]: { type: 'youtube', url: '...', embedUrl: '...' } }
+      darkMode: false,
+      focusMode: false
+    };
+
+    // Session-only object URLs for local video files
+    const localVideoUrls = {};
+    let selectedVideoChapterId = 1;
+    let chapterVideoOpen = false;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state = { ...state, ...JSON.parse(saved) };
+        }
+      } catch (e) { console.error(e); }
+      applyTheme();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { console.error(e); }
+      updateGlobalUI();
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS (THEME, FOCUS, TOAST, NAVIGATION, SEARCH)
+    // =========================================================================
+    function applyTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      if (state.darkMode) {
+        html.classList.add('dark');
+        if (icon) icon.textContent = '☀️';
+      } else {
+        html.classList.remove('dark');
+        if (icon) icon.textContent = '🌙';
+      }
+    }
+
+    function toggleTheme() {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+      saveState();
+    }
+
+    function toggleFocusMode() {
+      state.focusMode = !state.focusMode;
+      const sidebar = document.getElementById('sidebar');
+      const label = document.getElementById('focus-label');
+      if (state.focusMode) {
+        sidebar.classList.add('lg:hidden');
+        label.textContent = 'Keluar Fokus';
+        showToast('Mode Fokus aktif! Gangguan disembunyikan.', '🎯');
+      } else {
+        sidebar.classList.remove('lg:hidden');
+        label.textContent = 'Fokus';
+      }
+    }
+
+    function showToast(msg, icon = '🎉') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('mobile-backdrop').classList.add('hidden');
+    }
+
+    document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('mobile-backdrop').classList.toggle('hidden');
+    });
+
+    function navigateTo(view, chapterId = null) {
+      state.view = view;
+      if (chapterId !== null) {
+        state.currentChapterId = chapterId;
+        state.chapterTab = 'story';
+      }
+      closeMobileMenu();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getLevelInfo() {
+      const done = state.completedChapters.length;
+      if (done === 0) return 'Level 1 • Peziarah Pemula';
+      if (done <= 2) return 'Level 2 • Pencari Makna';
+      if (done <= 4) return 'Level 3 • Pewarta Muda';
+      if (done <= 6) return 'Level 4 • Sahabat Kristus';
+      return 'Level 5 • Siap UAS!';
+    }
+
+    function updateGlobalUI() {
+      const pct = Math.round((state.completedChapters.length / CHAPTERS.length) * 100);
+      document.getElementById('sidebar-progress-text').textContent = `${pct}%`;
+      document.getElementById('sidebar-progress-bar').style.width = `${pct}%`;
+      document.getElementById('header-level').textContent = getLevelInfo();
+
+      // Update sidebar nav active states
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.nav === state.view;
+        btn.className = `nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
+          isActive
+            ? 'bg-primary-50 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-semibold'
+            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }`;
+      });
+
+      // Render sidebar chapters
+      const sc = document.getElementById('sidebar-chapters');
+      sc.innerHTML = CHAPTERS.map(ch => {
+        const isDone = state.completedChapters.includes(ch.id);
+        const isCurrent = state.view === 'chapter' && state.currentChapterId === ch.id;
+        return `
+          <button onclick="navigateTo('chapter', ${ch.id})"
+            class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-medium transition text-left ${
+              isCurrent
+                ? 'bg-primary-600 text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }">
+            <span class="truncate">${ch.icon} Bab ${ch.id}: ${ch.shortTitle}</span>
+            ${isDone ? '<span class="text-emerald-400 font-bold">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Search functionality
+    const searchInput = document.getElementById('search-input');
+    const searchResults = document.getElementById('search-results');
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) { searchResults.classList.add('hidden'); return; }
+      const matches = [];
+      CHAPTERS.forEach(ch => {
+        const text = `${ch.title} ${ch.summary} ${Object.values(ch.steps).join(' ')} ${ch.smartNotes.terms.map(t=>t.term+' '+t.def).join(' ')}`.toLowerCase();
+        if (text.includes(q)) {
+          matches.push({ id: ch.id, title: ch.title, summary: ch.summary, icon: ch.icon });
+        }
+      });
+      if (matches.length === 0) {
+        searchResults.innerHTML = `<div class="p-4 text-xs text-slate-500">Tidak ditemukan materi untuk "${q}".</div>`;
+      } else {
+        searchResults.innerHTML = matches.map(m => `
+          <button onclick="navigateTo('chapter', ${m.id}); searchResults.classList.add('hidden'); searchInput.value='';"
+            class="w-full text-left p-3 hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0 flex items-start gap-2.5">
+            <span class="text-lg">${m.icon}</span>
+            <div>
+              <div class="text-xs font-bold text-slate-800 dark:text-slate-200">${m.title}</div>
+              <div class="text-[11px] text-slate-500 line-clamp-1">${m.summary}</div>
+            </div>
+          </button>
+        `).join('');
+      }
+      searchResults.classList.remove('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.classList.add('hidden');
+      }
+    });
+
+    // =========================================================================
+    // 5. RENDER VIEWS
+    // =========================================================================
+    function render() {
+      updateGlobalUI();
+      const main = document.getElementById('main-content');
+      if (state.view === 'home') renderHome(main);
+      else if (state.view === 'map') renderMap(main);
+      else if (state.view === 'chapter') renderChapter(main);
+      else if (state.view === 'flashcards') renderFlashcards(main);
+      else if (state.view === 'videos') renderVideos(main);
+      else if (state.view === 'uas') renderUAS(main);
+      else if (state.view === 'eval') renderEval(main);
+    }
+
+    // --- HOME VIEW ---
+    function renderHome(container) {
+      const pct = Math.round((state.completedChapters.length / CHAPTERS.length) * 100);
+      const bestUAS = state.uasHistory.length ? Math.max(...state.uasHistory.map(h => h.score)) : '-';
+      container.innerHTML = `
+        <div class="space-y-8 fade-in">
+          <!-- Hero -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1E3A5F] via-[#162D4C] to-[#0F2038] text-white p-6 sm:p-10 shadow-xl border border-gold-400/20">
+            <div class="relative z-10 max-w-2xl">
+              <span class="inline-block px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/30 text-gold-400 text-xs font-bold tracking-wide uppercase mb-4">
+                ✨ Pendidikan Agama Katolik • Kelas XI
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+                PETUALANGAN BELAJAR PENDIDIKAN AGAMA
+              </h2>
+              <p class="text-slate-200 text-sm sm:text-base mb-6 leading-relaxed">
+                Persiapan Ujian Akhir Semester Ganjil. Mari menapaki perjalanan iman memahami hakikat Gereja, empat sifat Gereja, hingga peran Hierarki dan Kaum Awam secara terpandu!
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="navigateTo('chapter', 1)" class="px-6 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-slate-950 font-bold text-sm shadow-lg transition transform hover:-translate-y-0.5">
+                  🚀 Mulai Belajar
+                </button>
+                <button onclick="navigateTo('uas')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm backdrop-blur transition">
+                  📝 Coba Simulasi UAS
+                </button>
+              </div>
+            </div>
+            <div class="hidden lg:flex absolute right-8 bottom-6 text-[110px] opacity-15 select-none">⛪</div>
+          </div>
+
+          <!-- Progress & Quick Stats -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-2xl bg-white dark:bg-[#1E293B] border border-[#E8E2D9] dark:border-slate-700/80 shadow-sm hover:shadow-md transition">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">Progres Keseluruhan</div>
+              <div class="text-2xl font-extrabold text-primary-700 dark:text-gold-400">${pct}%</div>
+              <div class="w-full h-2 bg-[#F3EFEA] dark:bg-slate-800 rounded-full mt-2 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-gold-500 to-gold-400 rounded-full" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-[#1E293B] border border-[#E8E2D9] dark:border-slate-700/80 shadow-sm hover:shadow-md transition">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">Bab Dikuasai</div>
+              <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">${state.completedChapters.length} / ${CHAPTERS.length}</div>
+              <div class="text-[11px] text-slate-400 mt-1">Bab selesai dipahami</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-[#1E293B] border border-[#E8E2D9] dark:border-slate-700/80 shadow-sm hover:shadow-md transition">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">Skor UAS Terbaik</div>
+              <div class="text-2xl font-extrabold text-gold-500 dark:text-gold-400">${bestUAS}${bestUAS !== '-' ? '%' : ''}</div>
+              <div class="text-[11px] text-slate-400 mt-1">${state.uasHistory.length}x percobaan simulasi</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-[#1E293B] border border-[#E8E2D9] dark:border-slate-700/80 shadow-sm hover:shadow-md transition">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">Materi Di-bookmark</div>
+              <div class="text-2xl font-extrabold text-primary-700 dark:text-primary-300">${state.bookmarks.length}</div>
+              <div class="text-[11px] text-slate-400 mt-1">Bab ditandai penting</div>
+            </div>
+          </div>
+
+          <!-- Chapter List -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-bold text-primary-800 dark:text-white">Daftar 7 Bab Pembelajaran</h3>
+              <button onclick="navigateTo('map')" class="text-xs font-semibold text-gold-600 dark:text-gold-400 hover:underline">Lihat Peta Perjalanan →</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${CHAPTERS.map(ch => {
+                const isDone = state.completedChapters.includes(ch.id);
+                const qScore = state.quizScores[ch.id];
+                return `
+                  <div onclick="navigateTo('chapter', ${ch.id})" class="cursor-pointer group p-5 rounded-2xl bg-white dark:bg-[#1E293B] border border-[#E8E2D9] dark:border-slate-700/80 hover:border-gold-500 dark:hover:border-gold-400 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-[#FAF8F5] dark:bg-slate-800 border border-[#E8E2D9] dark:border-slate-700 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
+                      ${ch.icon}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[11px] font-bold text-primary-700 dark:text-gold-400 uppercase">${ch.kd}</span>
+                        ${isDone ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">✓ Dipahami</span>' : ''}
+                      </div>
+                      <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100 mb-1 truncate">${ch.title}</h4>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">${ch.summary}</p>
+                      ${qScore !== undefined ? `<div class="mt-2 text-[11px] font-semibold text-gold-600 dark:text-gold-400">Nilai Kuis: ${qScore}%</div>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- LEARNING MAP VIEW ---
+    function renderMap(container) {
+      container.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-6 fade-in">
+          <div>
+            <h2 class="text-2xl font-extrabold mb-1">🗺️ Peta Perjalanan Belajar</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Ikuti alur perjalanan dari konsep dasar Gereja hingga peran Hierarki dan Kaum Awam.</p>
+          </div>
+          <div class="relative pl-6 sm:pl-8 border-l-2 border-primary-200 dark:border-primary-800 space-y-6">
+            ${CHAPTERS.map(ch => {
+              const isDone = state.completedChapters.includes(ch.id);
+              return `
+                <div class="relative">
+                  <div class="absolute -left-[33px] sm:-left-[41px] w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-4 border-slate-50 dark:border-slate-950 ${
+                    isDone ? 'bg-emerald-500 text-white' : 'bg-primary-600 text-white'
+                  }">${isDone ? '✓' : ch.id}</div>
+                  <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span class="text-xs font-bold text-primary-600 dark:text-primary-400">${ch.kd}</span>
+                      <span class="text-xs font-semibold ${isDone ? 'text-emerald-600' : 'text-slate-400'}">
+                        ${isDone ? 'Selesai Dipahami' : 'Siap Dipelajari'}
+                      </span>
+                    </div>
+                    <h3 class="font-bold text-base mb-1">${ch.icon} ${ch.title}</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">${ch.summary}</p>
+                    <button onclick="navigateTo('chapter', ${ch.id})" class="px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition">
+                      ${isDone ? 'Ulas Kembali' : 'Mulai Level Ini'} →
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- CHAPTER GUIDED LEARNING VIEW ---
+    function renderChapter(container) {
+      const ch = CHAPTERS.find(c => c.id === state.currentChapterId) || CHAPTERS[0];
+      const isDone = state.completedChapters.includes(ch.id);
+      const isBookmarked = state.bookmarks.includes(ch.id);
+
+      container.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-6 fade-in">
+          <!-- Chapter Header -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <span class="px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 text-xs font-bold">${ch.kd}</span>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleBookmark(${ch.id})" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
+                  ${isBookmarked ? '🔖 Tersimpan' : '🔖 Bookmark'}
+                </button>
+                <button onclick="toggleComplete(${ch.id})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                  isDone ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-600 hover:text-white'
+                }">
+                  ${isDone ? '✓ Sudah Dipahami' : 'Tandai Dipahami'}
+                </button>
+              </div>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold mb-2">${ch.icon} ${ch.title}</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">${ch.summary}</p>
+
+            <!-- Collapsible Video Pembelajaran Trigger -->
+            <div class="mt-4">
+              <button onclick="toggleChapterVideo()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold-50 dark:bg-gold-400/10 border border-gold-400/40 text-gold-600 dark:text-gold-400 text-xs font-bold hover:bg-gold-100 dark:hover:bg-gold-400/20 transition">
+                <span>🎬</span>
+                <span>${chapterVideoOpen ? 'Tutup Video Bab Ini' : 'Tonton Video Bab Ini'}</span>
+                ${hasChapterVideo(ch.id) ? '<span class="px-1.5 py-0.5 rounded-full bg-emerald-500 text-white text-[10px]">Tersedia</span>' : ''}
+              </button>
+              ${chapterVideoOpen ? renderChapterVideoBox(ch.id) : ''}
+            </div>
+
+            <!-- Sub-navigation Tabs -->
+            <div class="flex gap-2 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 overflow-x-auto">
+              <button onclick="switchChapterTab('story')" class="px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${
+                state.chapterTab === 'story' ? 'bg-primary-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+              }">📖 Materi Terpandu (10 Langkah)</button>
+              <button onclick="switchChapterTab('notes')" class="px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${
+                state.chapterTab === 'notes' ? 'bg-primary-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+              }">🧠 Catatan Pintar</button>
+              <button onclick="switchChapterTab('quiz')" class="px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${
+                state.chapterTab === 'quiz' ? 'bg-primary-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+              }">✍️ Kuis Bab (${ch.quiz.length} Soal)</button>
+            </div>
+          </div>
+
+          <!-- Tab Content -->
+          <div id="chapter-tab-content"></div>
+
+          <!-- Prev / Next Navigation -->
+          <div class="flex justify-between items-center pt-4">
+            ${ch.id > 1
+              ? `<button onclick="navigateTo('chapter', ${ch.id - 1})" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800">← Bab ${ch.id - 1}</button>`
+              : '<div></div>'}
+            ${ch.id < CHAPTERS.length
+              ? `<button onclick="navigateTo('chapter', ${ch.id + 1})" class="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold">Lanjut Bab ${ch.id + 1} →</button>`
+              : `<button onclick="navigateTo('uas')" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-slate-900 text-xs font-bold">Ikuti Simulasi UAS →</button>`}
+          </div>
+        </div>
+      `;
+
+      const tabEl = document.getElementById('chapter-tab-content');
+      if (state.chapterTab === 'story') renderChapterStory(tabEl, ch);
+      else if (state.chapterTab === 'notes') renderChapterNotes(tabEl, ch);
+      else if (state.chapterTab === 'quiz') renderChapterQuiz(tabEl, ch);
+    }
+
+    function switchChapterTab(tab) {
+      state.chapterTab = tab;
+      renderChapter(document.getElementById('main-content'));
+    }
+
+    function toggleComplete(id) {
+      if (state.completedChapters.includes(id)) {
+        state.completedChapters = state.completedChapters.filter(x => x !== id);
+      } else {
+        state.completedChapters.push(id);
+        showToast(`Selamat! Bab ${id} ditandai sudah dipahami.`, '🎉');
+      }
+      saveState();
+      render();
+    }
+
+    function toggleBookmark(id) {
+      if (state.bookmarks.includes(id)) {
+        state.bookmarks = state.bookmarks.filter(x => x !== id);
+        showToast('Bookmark dihapus.', '🔖');
+      } else {
+        state.bookmarks.push(id);
+        showToast('Bab ditambahkan ke Bookmark!', '🔖');
+      }
+      saveState();
+      render();
+    }
+
+    function renderChapterStory(container, ch) {
+      const s = ch.steps;
+      const savedRef = state.reflections[ch.id] || '';
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="p-6 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-2">1. Pembukaan Cerita</h3>
+            <p class="text-sm leading-relaxed font-serif italic text-slate-700 dark:text-slate-200">"${s.story}"</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-2">2. Tujuan Pembelajaran</h3>
+            <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 dark:text-slate-300">
+              ${s.objectives.map(o => `<li>${o}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-2">3. Konsep Dasar</h3>
+            <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">${s.basicConcept}</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-2">4. Pembahasan Mendalam</h3>
+            <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">${s.deepDive}</p>
+            ${ch.id === 1 ? `
+              <div class="mt-5 p-4 sm:p-6 rounded-2xl bg-[#FAF8F5] dark:bg-slate-800/70 border border-[#E8E2D9] dark:border-slate-700 flex flex-col items-center">
+                <svg viewBox="0 0 360 275" class="w-full max-w-xs sm:max-w-sm h-auto" role="img" aria-label="Gereja Umat Allah Model Institusi Piramidal">
+                  <!-- Outer Pyramid Triangle -->
+                  <polygon points="180,12 24,232 336,232" class="fill-white dark:fill-slate-900 stroke-[#1E3A5F] dark:stroke-[#FBBF24]" stroke-width="2.5" stroke-linejoin="round" />
+                  <!-- Horizontal Tier Dividers -->
+                  <line x1="148.8" y1="56" x2="211.2" y2="56" class="stroke-[#1E3A5F] dark:stroke-[#FBBF24]" stroke-width="1.8" />
+                  <line x1="117.6" y1="100" x2="242.4" y2="100" class="stroke-[#1E3A5F] dark:stroke-[#FBBF24]" stroke-width="1.8" />
+                  <line x1="86.4" y1="144" x2="273.6" y2="144" class="stroke-[#1E3A5F] dark:stroke-[#FBBF24]" stroke-width="1.8" />
+                  <line x1="55.2" y1="188" x2="304.8" y2="188" class="stroke-[#1E3A5F] dark:stroke-[#FBBF24]" stroke-width="1.8" />
+                  <!-- Tier Labels -->
+                  <text x="180" y="43" text-anchor="middle" class="fill-[#1E3A5F] dark:fill-slate-100 text-[13px] font-bold">Paus</text>
+                  <text x="180" y="83" text-anchor="middle" class="fill-[#1E3A5F] dark:fill-slate-100 text-[14px] font-bold">Uskup</text>
+                  <text x="180" y="127" text-anchor="middle" class="fill-[#1E3A5F] dark:fill-slate-100 text-[14px] font-bold">Imam</text>
+                  <text x="180" y="164" text-anchor="middle" class="fill-[#1E3A5F] dark:fill-slate-100 text-[12.5px] font-bold">Biarawan</text>
+                  <text x="180" y="180" text-anchor="middle" class="fill-[#1E3A5F] dark:fill-slate-100 text-[12.5px] font-bold">Biarawati</text>
+                  <text x="180" y="216" text-anchor="middle" class="fill-[#1E3A5F] dark:fill-slate-100 text-[16px] font-extrabold">Umat Allah</text>
+                  <!-- Caption -->
+                  <text x="180" y="253" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-[12px] font-bold">Gereja Umat Allah</text>
+                  <text x="180" y="269" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400 text-[11.5px] font-semibold">Model Institusi Piramidal</text>
+                </svg>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/50">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-2">5. Analogi Sederhana</h3>
+              <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">${s.analogy}</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2">6. Contoh Kehidupan Sehari-hari</h3>
+              <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">${s.dailyExample}</p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#FAF8F5] dark:bg-[#1E293B] border-2 border-[#C59B27]/50 dark:border-[#FBBF24]/35 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1E3A5F] dark:text-[#FBBF24] flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#D97706]/15 dark:bg-[#FBBF24]/15 text-[#D97706] dark:text-[#FBBF24]">⭐</span>
+                7. Poin Penting Wajib Ingat untuk UAS
+              </h3>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#D97706]/10 dark:bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]">
+                ${s.uasPoints.length} Butir Utama
+              </span>
+            </div>
+            <div class="space-y-2.5">
+              ${s.uasPoints.map((p, idx) => `
+                <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white dark:bg-[#0F172A]/80 border border-[#E8E2D9] dark:border-slate-700/80 transition">
+                  <span class="w-6 h-6 rounded-full bg-[#1E3A5F] dark:bg-[#FBBF24] text-white dark:text-[#0F172A] text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                    ${idx + 1}
+                  </span>
+                  <p class="text-sm font-medium leading-relaxed text-[#1E293B] dark:text-slate-100 flex-1">${p}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-400 mb-2">8. Kesalahan Pemahaman yang Sering Terjadi</h3>
+            <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">${s.misconceptions}</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-2">9. Kesimpulan Materi</h3>
+            <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">${s.conclusion}</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/50">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-2">10. Pertanyaan Refleksi</h3>
+            <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-3">${s.reflection}</p>
+            <textarea id="reflection-input" rows="3" placeholder="Tuliskan refleksi pribadimu di sini..."
+              class="w-full p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-700 text-sm outline-none focus:border-indigo-500">${savedRef}</textarea>
+            <button onclick="saveReflection(${ch.id})" class="mt-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+              Simpan Refleksi
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveReflection(chId) {
+      const val = document.getElementById('reflection-input').value.trim();
+      state.reflections[chId] = val;
+      saveState();
+      showToast('Refleksi pribadimu berhasil disimpan!', '💭');
+    }
+
+    function renderChapterNotes(container, ch) {
+      const n = ch.smartNotes;
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="font-bold text-base mb-3">📌 Istilah Penting & Artinya</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${n.terms.map(t => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+                  <div class="font-bold text-sm text-primary-700 dark:text-primary-400">${t.term}</div>
+                  <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">${t.def}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="font-bold text-base mb-3">📖 Kutipan Kitab Suci & Dokumen Gereja</h3>
+            <div class="space-y-3">
+              ${n.quotes.map(q => `
+                <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border-l-4 border-amber-500">
+                  <div class="text-xs font-bold text-amber-800 dark:text-amber-400 mb-1">${q.ref}</div>
+                  <p class="text-sm italic font-serif text-slate-700 dark:text-slate-200">"${q.text}"</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="font-bold text-base mb-3">🎯 Poin Potensi Soal UAS</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+              ${n.uasFocus.map(f => `<li>${f}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- CHAPTER QUIZ ---
+    let currentQuizAnswers = {};
+    function renderChapterQuiz(container, ch) {
+      currentQuizAnswers = {};
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-primary-50 dark:bg-primary-900/30 border border-primary-200 dark:border-primary-800 flex items-center justify-between">
+            <span class="text-xs font-semibold text-primary-800 dark:text-primary-200">Jawab seluruh ${ch.quiz.length} soal di bawah ini untuk menguji pemahamanmu!</span>
+            <span id="quiz-live-score" class="text-xs font-extrabold text-primary-700 dark:text-primary-300"></span>
+          </div>
+          ${ch.quiz.map((q, idx) => `
+            <div id="q-card-${idx}" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs font-bold text-slate-400 mb-1">Soal ${idx + 1} • ${q.type === 'tf' ? 'Benar / Salah' : 'Pilihan Ganda'}</div>
+              <p class="font-semibold text-sm mb-3">${q.q}</p>
+              <div class="space-y-2">
+                ${q.options.map((opt, oIdx) => `
+                  <button onclick="answerChapterQuiz(${ch.id}, ${idx}, ${oIdx})" id="q-${idx}-opt-${oIdx}"
+                    class="w-full text-left px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+              <div id="q-exp-${idx}" class="hidden mt-3 p-3 rounded-xl text-xs"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function answerChapterQuiz(chId, qIdx, oIdx) {
+      if (currentQuizAnswers[qIdx] !== undefined) return; // already answered
+      const ch = CHAPTERS.find(c => c.id === chId);
+      const q = ch.quiz[qIdx];
+      currentQuizAnswers[qIdx] = oIdx;
+      const isCorrect = oIdx === q.answer;
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`q-${qIdx}-opt-${i}`);
+        btn.disabled = true;
+        if (i === q.answer) {
+          btn.className = "w-full text-left px-4 py-2.5 rounded-xl border border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 text-sm font-semibold";
+        } else if (i === oIdx && !isCorrect) {
+          btn.className = "w-full text-left px-4 py-2.5 rounded-xl border border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 text-sm";
+        }
+      });
+
+      const expEl = document.getElementById(`q-exp-${qIdx}`);
+      expEl.classList.remove('hidden');
+      expEl.className = `mt-3 p-3 rounded-xl text-xs ${isCorrect ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-200' : 'bg-rose-50 dark:bg-rose-950/30 text-rose-800 dark:text-rose-200'}`;
+      expEl.innerHTML = `<strong>${isCorrect ? '✓ Benar!' : '✗ Kurang tepat.'}</strong> ${q.exp}`;
+
+      if (Object.keys(currentQuizAnswers).length === ch.quiz.length) {
+        let correctCount = 0;
+        ch.quiz.forEach((item, i) => { if (currentQuizAnswers[i] === item.answer) correctCount++; });
+        const score = Math.round((correctCount / ch.quiz.length) * 100);
+        state.quizScores[chId] = score;
+        saveState();
+        document.getElementById('quiz-live-score').textContent = `Skor Akhir: ${score}%`;
+        showToast(`Kuis Bab ${chId} selesai! Skormu: ${score}%`, '🏆');
+      }
+    }
+
+    // --- FLASHCARDS VIEW ---
+    let fcIndex = 0;
+    let fcFlipped = false;
+    function renderFlashcards(container) {
+      const card = FLASHCARDS[fcIndex];
+      const isMastered = state.masteredFlashcards.includes(card.term);
+      container.innerHTML = `
+        <div class="max-w-xl mx-auto space-y-6 fade-in">
+          <div class="text-center">
+            <h2 class="text-2xl font-extrabold mb-1">🗂️ Flashcard Istilah Penting</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Klik kartu untuk membalik dan melihat artinya. (${fcIndex + 1} dari ${FLASHCARDS.length})</p>
+          </div>
+
+          <div onclick="flipFlashcard()" class="cursor-pointer perspective-1000 h-64 w-full">
+            <div id="fc-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d ${fcFlipped ? 'rotate-y-180' : ''}">
+              <!-- Front -->
+              <div class="absolute inset-0 backface-hidden rounded-3xl bg-gradient-to-br from-primary-700 to-indigo-800 text-white p-8 flex flex-col items-center justify-center text-center shadow-xl">
+                <span class="text-xs font-bold uppercase tracking-wider text-primary-200 mb-3">Bab ${card.chapterId}: ${card.chapterTitle}</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold">${card.term}</h3>
+                <span class="mt-6 text-xs text-primary-200">👆 Ketuk untuk melihat arti</span>
+              </div>
+              <!-- Back -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-white dark:bg-slate-900 border-2 border-primary-500 p-8 flex flex-col items-center justify-center text-center shadow-xl">
+                <span class="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-2">${card.term}</span>
+                <p class="text-base sm:text-lg font-medium text-slate-700 dark:text-slate-200 leading-relaxed">${card.def}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <button onclick="prevFlashcard()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold">← Sebelumnya</button>
+            <button onclick="toggleMasterFlashcard('${card.term}')" class="px-4 py-2.5 rounded-xl text-xs font-bold ${isMastered ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-800'}">
+              ${isMastered ? '✓ Sudah Hafal' : 'Tandai Hafal'}
+            </button>
+            <button onclick="nextFlashcard()" class="px-4 py-2.5 rounded-xl bg-primary-600 text-white text-xs font-bold">Berikutnya →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-inner').classList.toggle('rotate-y-180');
+    }
+    function nextFlashcard() { fcIndex = (fcIndex + 1) % FLASHCARDS.length; fcFlipped = false; renderFlashcards(document.getElementById('main-content')); }
+    function prevFlashcard() { fcIndex = (fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length; fcFlipped = false; renderFlashcards(document.getElementById('main-content')); }
+    function toggleMasterFlashcard(term) {
+      if (state.masteredFlashcards.includes(term)) state.masteredFlashcards = state.masteredFlashcards.filter(t => t !== term);
+      else state.masteredFlashcards.push(term);
+      saveState();
+      renderFlashcards(document.getElementById('main-content'));
+    }
+
+    // --- VIDEO PEMBELAJARAN HELPERS & HUB ---
+    function extractYouTubeEmbed(url) {
+      if (!url) return null;
+      const trimmed = url.trim();
+      let videoId = null;
+      const watchMatch = trimmed.match(/(?:youtube\.com\/watch\?v=|youtube\.com\/watch\?.*&v=)([a-zA-Z0-9_-]{11})/);
+      const shortMatch = trimmed.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+      const embedMatch = trimmed.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/);
+      const shortsMatch = trimmed.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/);
+      if (watchMatch) videoId = watchMatch[1];
+      else if (shortMatch) videoId = shortMatch[1];
+      else if (embedMatch) videoId = embedMatch[1];
+      else if (shortsMatch) videoId = shortsMatch[1];
+      return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
+    }
+
+    function hasChapterVideo(chId) {
+      return Boolean((state.chapterVideos && state.chapterVideos[chId]) || localVideoUrls[chId]);
+    }
+
+    function toggleChapterVideo() {
+      chapterVideoOpen = !chapterVideoOpen;
+      renderChapter(document.getElementById('main-content'));
+    }
+
+    function saveYouTubeVideo(chId, inputId) {
+      const input = document.getElementById(inputId);
+      const url = input ? input.value.trim() : '';
+      const embedUrl = extractYouTubeEmbed(url);
+      if (!embedUrl) {
+        showToast('Link YouTube tidak valid. Gunakan link youtube.com/watch?v=... atau youtu.be/...', '⚠️');
+        return;
+      }
+      if (!state.chapterVideos) state.chapterVideos = {};
+      state.chapterVideos[chId] = { type: 'youtube', url, embedUrl };
+      delete localVideoUrls[chId];
+      saveState();
+      showToast(`Video YouTube Bab ${chId} berhasil disimpan!`, '🎬');
+      render();
+    }
+
+    function handleLocalVideoUpload(chId, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      if (localVideoUrls[chId]) URL.revokeObjectURL(localVideoUrls[chId].url);
+      localVideoUrls[chId] = { url: URL.createObjectURL(file), name: file.name };
+      showToast(`Video lokal "${file.name}" siap diputar!`, '📁');
+      render();
+    }
+
+    function clearChapterVideo(chId) {
+      if (state.chapterVideos && state.chapterVideos[chId]) delete state.chapterVideos[chId];
+      if (localVideoUrls[chId]) {
+        URL.revokeObjectURL(localVideoUrls[chId].url);
+        delete localVideoUrls[chId];
+      }
+      saveState();
+      showToast(`Video Bab ${chId} dihapus.`, '🗑️');
+      render();
+    }
+
+    function renderVideoPlayerHTML(chId) {
+      const localVid = localVideoUrls[chId];
+      const ytVid = state.chapterVideos && state.chapterVideos[chId];
+      if (localVid) {
+        return `
+          <div class="space-y-2">
+            <div class="rounded-2xl overflow-hidden bg-black border border-[#E8E2D9] dark:border-slate-700 aspect-video">
+              <video controls class="w-full h-full" src="${localVid.url}"></video>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <span>📁 Memutar file lokal: <strong>${localVid.name}</strong></span>
+              <button onclick="clearChapterVideo(${chId})" class="text-rose-600 dark:text-rose-400 font-semibold hover:underline">Hapus Video</button>
+            </div>
+          </div>
+        `;
+      }
+      if (ytVid && ytVid.embedUrl) {
+        return `
+          <div class="space-y-2">
+            <div class="rounded-2xl overflow-hidden bg-black border border-[#E8E2D9] dark:border-slate-700 aspect-video">
+              <iframe class="w-full h-full" src="${ytVid.embedUrl}" title="Video Pembelajaran Bab ${chId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <span class="truncate">▶️ YouTube tersimpan untuk Bab ${chId}</span>
+              <button onclick="clearChapterVideo(${chId})" class="text-rose-600 dark:text-rose-400 font-semibold hover:underline shrink-0 ml-2">Hapus Video</button>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="rounded-2xl bg-[#FAF8F5] dark:bg-slate-800/60 border border-dashed border-[#C59B27]/60 dark:border-slate-700 p-8 text-center">
+          <div class="text-3xl mb-2">🎬</div>
+          <p class="text-sm font-semibold text-primary-800 dark:text-slate-200">Belum ada video untuk Bab ${chId}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tempel link YouTube atau unggah file video offline dari guru di bawah ini.</p>
+        </div>
+      `;
+    }
+
+    function renderChapterVideoBox(chId) {
+      const ytUrl = (state.chapterVideos && state.chapterVideos[chId] && state.chapterVideos[chId].url) || '';
+      return `
+        <div class="mt-4 p-4 sm:p-5 rounded-2xl bg-[#FAF8F5] dark:bg-[#0F172A] border border-[#E8E2D9] dark:border-slate-700 space-y-4 fade-in">
+          ${renderVideoPlayerHTML(chId)}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-[#E8E2D9] dark:border-slate-800">
+            <div class="flex gap-2">
+              <input id="ch-yt-input-${chId}" type="text" value="${ytUrl}" placeholder="Tempel link YouTube (youtube.com / youtu.be)..."
+                class="flex-1 px-3 py-2 text-xs rounded-xl bg-white dark:bg-[#1E293B] border border-[#E8E2D9] dark:border-slate-700 outline-none focus:border-primary-700" />
+              <button onclick="saveYouTubeVideo(${chId}, 'ch-yt-input-${chId}')" class="px-3.5 py-2 rounded-xl bg-primary-700 hover:bg-primary-800 text-white text-xs font-bold shrink-0">
+                Simpan
+              </button>
+            </div>
+            <label class="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E8E2D9] dark:border-slate-700 hover:border-gold-500 text-xs font-semibold cursor-pointer transition">
+              <span>📁 Unggah Video Lokal (MP4/WebM)</span>
+              <input type="file" accept="video/*" class="hidden" onchange="handleLocalVideoUpload(${chId}, this)" />
+            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVideos(container) {
+      const activeCh = CHAPTERS.find(c => c.id === selectedVideoChapterId) || CHAPTERS[0];
+      const ytUrl = (state.chapterVideos && state.chapterVideos[activeCh.id] && state.chapterVideos[activeCh.id].url) || '';
+      container.innerHTML = `
+        <div class="max-w-5xl mx-auto space-y-6 fade-in">
+          <div>
+            <h2 class="text-2xl font-extrabold text-primary-800 dark:text-white mb-1">🎬 Video Pembelajaran</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Putar video penjelasan guru dari YouTube atau unggah file video offline untuk setiap bab.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Chapter Selector -->
+            <div class="space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">Pilih Bab (1–8)</p>
+              ${CHAPTERS.map(ch => {
+                const active = ch.id === activeCh.id;
+                const available = hasChapterVideo(ch.id);
+                return `
+                  <button onclick="selectedVideoChapterId = ${ch.id}; renderVideos(document.getElementById('main-content'));"
+                    class="w-full text-left p-3.5 rounded-2xl border transition flex items-center justify-between gap-2 ${
+                      active
+                        ? 'bg-primary-700 text-white border-primary-700 shadow-sm'
+                        : 'bg-white dark:bg-[#1E293B] border-[#E8E2D9] dark:border-slate-700/80 hover:border-gold-500'
+                    }">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold truncate">${ch.icon} Bab ${ch.id}: ${ch.shortTitle}</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
+                      available
+                        ? 'bg-emerald-500 text-white'
+                        : (active ? 'bg-white/20 text-white' : 'bg-[#F5F2EC] dark:bg-slate-800 text-slate-500 dark:text-slate-400')
+                    }">${available ? 'Tersedia' : 'Belum diisi'}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Video Player & Controls -->
+            <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#1E293B] border border-[#E8E2D9] dark:border-slate-700/80 shadow-sm space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-gold-600 dark:text-gold-400">${activeCh.kd}</span>
+                  <h3 class="text-lg font-extrabold text-primary-800 dark:text-white">${activeCh.icon} ${activeCh.title}</h3>
+                </div>
+                <button onclick="navigateTo('chapter', ${activeCh.id})" class="px-3.5 py-2 rounded-xl bg-[#FAF8F5] dark:bg-slate-800 border border-[#E8E2D9] dark:border-slate-700 text-xs font-bold hover:border-gold-500 transition">
+                  Buka Materi Bab →
+                </button>
+              </div>
+
+              ${renderVideoPlayerHTML(activeCh.id)}
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-[#E8E2D9] dark:border-slate-800">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-slate-600 dark:text-slate-300">Link Video YouTube</label>
+                  <div class="flex gap-2">
+                    <input id="hub-yt-input" type="text" value="${ytUrl}" placeholder="https://youtube.com/watch?v=..."
+                      class="flex-1 px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#0F172A] border border-[#E8E2D9] dark:border-slate-700 outline-none focus:border-primary-700" />
+                    <button onclick="saveYouTubeVideo(${activeCh.id}, 'hub-yt-input')" class="px-4 py-2 rounded-xl bg-primary-700 hover:bg-primary-800 text-white text-xs font-bold">
+                      Simpan
+                    </button>
+                  </div>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-slate-600 dark:text-slate-300">Video Offline dari Guru</label>
+                  <label class="flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gold-50 dark:bg-gold-400/10 border border-gold-400/40 text-gold-600 dark:text-gold-400 text-xs font-bold cursor-pointer hover:bg-gold-100 dark:hover:bg-gold-400/20 transition">
+                    <span>📁 Pilih File Video (MP4/WebM)</span>
+                    <input type="file" accept="video/*" class="hidden" onchange="handleLocalVideoUpload(${activeCh.id}, this)" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- SIMULASI UAS VIEW ---
+    let uasSession = null;
+    let uasTimerInterval = null;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startUAS() {
+      const shuffledQs = shuffleArray(UAS_QUESTIONS).map(q => {
+        const optsWithFlag = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+        const shuffledOpts = shuffleArray(optsWithFlag);
+        return {
+          ...q,
+          shuffledOptions: shuffledOpts,
+          correctIndex: shuffledOpts.findIndex(o => o.isCorrect)
+        };
+      });
+      uasSession = {
+        questions: shuffledQs,
+        answers: {},
+        timeLeft: 30 * 60, // 30 minutes
+        finished: false,
+        filterWrongOnly: false
+      };
+      if (uasTimerInterval) clearInterval(uasTimerInterval);
+      uasTimerInterval = setInterval(() => {
+        if (!uasSession || uasSession.finished) return;
+        uasSession.timeLeft--;
+        const timerEl = document.getElementById('uas-timer');
+        if (timerEl) {
+          const m = String(Math.floor(uasSession.timeLeft / 60)).padStart(2, '0');
+          const s = String(uasSession.timeLeft % 60).padStart(2, '0');
+          timerEl.textContent = `${m}:${s}`;
+        }
+        if (uasSession.timeLeft <= 0) submitUAS();
+      }, 1000);
+      renderUAS(document.getElementById('main-content'));
+    }
+
+    function renderUAS(container) {
+      if (!uasSession) {
+        container.innerHTML = `
+          <div class="max-w-2xl mx-auto text-center p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 fade-in">
+            <div class="text-5xl">📝</div>
+            <h2 class="text-2xl font-extrabold">Simulasi Ujian Akhir Semester Ganjil</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              Uji kesiapanmu dengan <strong>25 soal Pilihan Ganda</strong> dari seluruh 7 bab. Urutan soal dan pilihan jawaban akan diacak otomatis. Waktu pengerjaan: <strong>30 menit</strong>.
+            </p>
+            <button onclick="startUAS()" class="px-8 py-3.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-sm shadow-lg transition">
+              Mulai Simulasi UAS Sekarang
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (uasSession.finished) {
+        const total = uasSession.questions.length;
+        let correct = 0;
+        const wrongItems = [];
+        uasSession.questions.forEach((q, idx) => {
+          if (uasSession.answers[idx] === q.correctIndex) correct++;
+          else wrongItems.push({ q, idx, userAns: uasSession.answers[idx] });
+        });
+        const score = Math.round((correct / total) * 100);
+        const listToShow = uasSession.filterWrongOnly ? wrongItems : uasSession.questions.map((q, idx) => ({ q, idx, userAns: uasSession.answers[idx] }));
+
+        container.innerHTML = `
+          <div class="max-w-4xl mx-auto space-y-6 fade-in">
+            <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-primary-800 to-indigo-900 text-white text-center shadow-lg">
+              <div class="text-sm font-bold uppercase tracking-wider text-primary-200 mb-1">Hasil Simulasi UAS</div>
+              <div class="text-5xl font-extrabold mb-2">${score}%</div>
+              <p class="text-sm text-primary-100 mb-5">Benar ${correct} dari ${total} soal • Salah ${wrongItems.length} soal</p>
+              <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="startUAS()" class="px-5 py-2.5 rounded-xl bg-gold-400 text-slate-900 font-bold text-xs">🔄 Ulangi Simulasi</button>
+                <button onclick="uasSession.filterWrongOnly = !uasSession.filterWrongOnly; renderUAS(document.getElementById('main-content'))" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs">
+                  ${uasSession.filterWrongOnly ? 'Tampilkan Semua Soal' : `Lihat Soal Salah Saja (${wrongItems.length})`}
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              ${listToShow.length === 0 ? '<div class="p-6 text-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 font-bold">Luar biasa! Tidak ada soal yang salah.</div>' : ''}
+              ${listToShow.map(({ q, idx, userAns }) => {
+                const isRight = userAns === q.correctIndex;
+                return `
+                  <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border ${isRight ? 'border-emerald-300 dark:border-emerald-800' : 'border-rose-300 dark:border-rose-800'}">
+                    <div class="flex justify-between text-xs font-bold mb-2">
+                      <span class="text-slate-400">Soal ${idx + 1} (Bab ${q.ch})</span>
+                      <span class="${isRight ? 'text-emerald-600' : 'text-rose-600'}">${isRight ? '✓ Benar' : '✗ Salah'}</span>
+                    </div>
+                    <p class="font-semibold text-sm mb-3">${q.q}</p>
+                    <div class="text-xs space-y-1 mb-3">
+                      <div class="text-emerald-700 dark:text-emerald-400 font-semibold">Jawaban Benar: ${q.shuffledOptions[q.correctIndex].text}</div>
+                      ${!isRight ? `<div class="text-rose-600 dark:text-rose-400">Jawabanmu: ${userAns !== undefined ? q.shuffledOptions[userAns].text : 'Tidak dijawab'}</div>` : ''}
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs text-slate-600 dark:text-slate-300">
+                      <strong>Pembahasan:</strong> ${q.exp}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Active UAS Exam
+      const m = String(Math.floor(uasSession.timeLeft / 60)).padStart(2, '0');
+      const s = String(uasSession.timeLeft % 60).padStart(2, '0');
+      const answeredCount = Object.keys(uasSession.answers).length;
+
+      container.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-6 fade-in">
+          <div class="sticky top-16 z-10 p-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-slate-400">Simulasi UAS • ${answeredCount}/${uasSession.questions.length} Terjawab</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-mono font-bold text-sm">
+                ⏱️ <span id="uas-timer">${m}:${s}</span>
+              </div>
+              <button onclick="submitUAS()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                Selesai & Nilai
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            ${uasSession.questions.map((q, idx) => `
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs font-bold text-primary-600 dark:text-primary-400 mb-1">Soal ${idx + 1}</div>
+                <p class="font-semibold text-sm mb-3">${q.q}</p>
+                <div class="space-y-2">
+                  ${q.shuffledOptions.map((opt, oIdx) => {
+                    const selected = uasSession.answers[idx] === oIdx;
+                    return `
+                      <button onclick="selectUASAnswer(${idx}, ${oIdx})"
+                        class="w-full text-left px-4 py-2.5 rounded-xl border text-sm transition ${
+                          selected
+                            ? 'border-primary-600 bg-primary-50 dark:bg-primary-900/40 text-primary-800 dark:text-primary-200 font-semibold'
+                            : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+                        }">
+                        ${opt.text}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectUASAnswer(qIdx, oIdx) {
+      uasSession.answers[qIdx] = oIdx;
+      renderUAS(document.getElementById('main-content'));
+    }
+
+    function submitUAS() {
+      if (!uasSession || uasSession.finished) return;
+      clearInterval(uasTimerInterval);
+      uasSession.finished = true;
+      let correct = 0;
+      uasSession.questions.forEach((q, idx) => {
+        if (uasSession.answers[idx] === q.correctIndex) correct++;
+      });
+      const score = Math.round((correct / uasSession.questions.length) * 100);
+      state.uasHistory.push({ date: new Date().toLocaleDateString('id-ID'), score });
+      saveState();
+      showToast(`Simulasi UAS selesai! Skormu: ${score}%`, '🏆');
+      renderUAS(document.getElementById('main-content'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- EVALUASI & PROGRES VIEW ---
+    function renderEval(container) {
+      const pct = Math.round((state.completedChapters.length / CHAPTERS.length) * 100);
+      const unmastered = CHAPTERS.filter(ch => !state.completedChapters.includes(ch.id) || (state.quizScores[ch.id] !== undefined && state.quizScores[ch.id] < 75));
+
+      container.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-6 fade-in">
+          <div>
+            <h2 class="text-2xl font-extrabold mb-1">📊 Evaluasi & Progres Belajar</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Pantau kesiapanmu menghadapi UAS Semester Ganjil.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h3 class="font-bold text-sm mb-4">Nilai Kuis Per Bab</h3>
+              <div class="space-y-3">
+                ${CHAPTERS.map(ch => {
+                  const sc = state.quizScores[ch.id];
+                  return `
+                    <div>
+                      <div class="flex justify-between text-xs font-medium mb-1">
+                        <span>Bab ${ch.id}: ${ch.shortTitle}</span>
+                        <span class="font-bold ${sc >= 75 ? 'text-emerald-600' : 'text-slate-500'}">${sc !== undefined ? sc + '%' : 'Belum'}</span>
+                      </div>
+                      <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full ${sc >= 75 ? 'bg-emerald-500' : 'bg-primary-500'} rounded-full" style="width:${sc || 0}%"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+              <h3 class="font-bold text-sm">Rekomendasi Belajar Ulang</h3>
+              ${unmastered.length === 0
+                ? '<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">🎉 Semua bab sudah kamu kuasai dengan baik! Pertahankan dengan Simulasi UAS.</div>'
+                : `<div class="space-y-2">${unmastered.map(ch => `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/40">
+                      <span class="text-xs font-semibold">Bab ${ch.id}: ${ch.shortTitle}</span>
+                      <button onclick="navigateTo('chapter', ${ch.id})" class="text-xs font-bold text-primary-600 hover:underline">Pelajari →</button>
+                    </div>
+                  `).join('')}</div>`
+              }
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                <h4 class="font-bold text-xs uppercase text-slate-400 mb-2">Riwayat Simulasi UAS</h4>
+                ${state.uasHistory.length === 0
+                  ? '<p class="text-xs text-slate-500">Belum ada riwayat simulasi UAS.</p>'
+                  : `<div class="flex flex-wrap gap-2">${state.uasHistory.map((h, i) => `
+                      <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Tes #${i+1}: ${h.score}%</span>
+                    `).join('')}</div>`
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button onclick="if(confirm('Reset semua progres belajar?')){localStorage.removeItem(STORAGE_KEY); location.reload();}" class="text-xs text-rose-500 hover:underline">
+              Reset Progres Belajar
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Initialize App
+    loadState();
+    render();
+  </script>
+</body>
+</html>
